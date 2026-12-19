@@ -1,0 +1,2294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#eaf7ff" />
+<title>Science Adventure – Grade 4</title>
+<meta name="description" content="A colourful, interactive Grade 4 science quiz: How Do Plants Grow? and How Do Insects Grow?" />
+<style>
+/* ============================================================
+   Science Adventure – Grade 4  |  styles
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --ink:#17394f; --ink-soft:#4a6b80; --ink-faint:#7b96a8;
+  --sky1:#e6f7ff; --sky2:#f7fcff; --sky3:#eafaf0;
+  --green:#3fb96b; --green-d:#1c7a48; --green-l:#d8f5e3;
+  --sun:#ffc93c; --sun-d:#d99a00; --sun-l:#fff5d6;
+  --purple:#8b6cf0; --purple-d:#5f45bd; --purple-l:#eee9ff;
+  --pink:#ff7ab6; --pink-l:#ffe8f3;
+  --blue:#35a7ef; --blue-l:#ddf2ff;
+  --red:#ee4d5a; --red-l:#ffe4e6;
+  --orange:#ff9052;
+  --card:#ffffff;
+  --radius:26px;
+  --shadow:0 16px 34px rgba(23,57,79,.11), 0 3px 9px rgba(23,57,79,.06);
+  --shadow-sm:0 6px 16px rgba(23,57,79,.10);
+  --font:"Trebuchet MS","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);
+  color:var(--ink);
+  background:
+    radial-gradient(1100px 620px at 8% -8%, #fff4d1 0%, rgba(255,244,209,0) 60%),
+    radial-gradient(900px 620px at 100% 0%, #ffe4f2 0%, rgba(255,228,242,0) 58%),
+    radial-gradient(900px 700px at 50% 108%, #dff6e6 0%, rgba(223,246,230,0) 62%),
+    linear-gradient(180deg,var(--sky1) 0%, var(--sky2) 46%, #f2fdf7 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+img,svg{max-width:100%}
+button{font-family:inherit;color:inherit}
+/* a hidden attribute must win over component display rules */
+[hidden]{display:none !important}
+:focus-visible{outline:4px solid #1d6fd0;outline-offset:3px;border-radius:14px}
+
+/* ---------- decorative background ---------- */
+.deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.deco span{position:absolute;display:block;opacity:.85;filter:drop-shadow(0 6px 10px rgba(23,57,79,.06))}
+.deco .d1{top:6%;left:3%;width:86px;animation:floatY 9s ease-in-out infinite}
+.deco .d2{top:22%;right:4%;width:70px;animation:floatY 11s ease-in-out infinite reverse}
+.deco .d3{bottom:14%;left:5%;width:64px;animation:floatY 12s ease-in-out infinite 1s}
+.deco .d4{bottom:8%;right:7%;width:92px;animation:floatY 10s ease-in-out infinite .6s}
+.deco .d5{top:52%;left:46%;width:44px;opacity:.45;animation:floatY 14s ease-in-out infinite 2s}
+.deco .cloud{position:absolute;background:#fff;border-radius:50%;opacity:.55}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+@keyframes flutter{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(6px,-10px) rotate(6deg)}}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+}
+
+/* ---------- shell ---------- */
+.app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:clamp(14px,3vw,28px) clamp(12px,3vw,24px) 72px}
+.screen[hidden]{display:none !important}
+
+/* ---------- buttons ---------- */
+.btn{
+  --bg:var(--green); --bgd:var(--green-d);
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  border:0;border-radius:999px;background:var(--bg);color:#fff;
+  font-size:clamp(1rem,2.4vw,1.1rem);font-weight:900;letter-spacing:.2px;
+  padding:.92em 1.6em;cursor:pointer;
+  box-shadow:0 6px 0 var(--bgd), 0 12px 22px rgba(23,57,79,.16);
+  transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  text-decoration:none;line-height:1.1;
+}
+.btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--bgd), 0 6px 12px rgba(23,57,79,.14)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:0 4px 0 var(--bgd)}
+.btn.blue{--bg:var(--blue);--bgd:#1a7bb8}
+.btn.purple{--bg:var(--purple);--bgd:var(--purple-d)}
+.btn.pink{--bg:var(--pink);--bgd:#cf4b8b}
+.btn.sun{--bg:var(--sun);--bgd:var(--sun-d);color:#5a3b00}
+.btn.ghost{
+  background:#fff;color:var(--ink);border:3px solid #dbeaf3;
+  box-shadow:0 5px 0 #e4eff6, var(--shadow-sm);
+}
+.btn.ghost:active{box-shadow:0 2px 0 #e4eff6}
+.btn.sm{font-size:.95rem;padding:.7em 1.15em;box-shadow:0 4px 0 var(--bgd), 0 8px 14px rgba(23,57,79,.12)}
+.btn.wide{width:100%}
+.icon-btn{
+  width:46px;height:46px;flex:0 0 auto;border-radius:50%;border:3px solid #dbeaf3;background:#fff;
+  display:grid;place-items:center;cursor:pointer;font-size:1.15rem;font-weight:900;
+  box-shadow:0 4px 0 #e4eff6;transition:transform .12s ease;
+}
+.icon-btn:active{transform:translateY(3px);box-shadow:none}
+
+/* ---------- home ---------- */
+.hero{text-align:center;padding:clamp(6px,2vw,16px) 0 clamp(10px,2vw,18px)}
+.kicker{
+  display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:3px solid #d9edf8;
+  color:var(--ink-soft);font-weight:900;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.5em 1em;border-radius:999px;box-shadow:var(--shadow-sm);
+}
+.hero h1{
+  margin:.45em 0 .1em;font-size:clamp(2rem,6.4vw,3.4rem);line-height:1.02;letter-spacing:-.5px;
+  background:linear-gradient(100deg,#1f8f4e 0%, #2fa8c9 38%, #7b5cf0 68%, #e0599b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{margin:.5em auto 0;max-width:44ch;color:var(--ink-soft);font-size:clamp(.98rem,2.4vw,1.1rem);font-weight:600}
+.hero-mascots{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,3vw,26px);margin-bottom:-6px}
+.hero-mascots svg{width:clamp(64px,15vw,104px);height:auto}
+.hero-mascots svg:nth-child(2){width:clamp(56px,12vw,86px);animation:flutter 5s ease-in-out infinite}
+
+.chapters{display:grid;gap:clamp(14px,2.6vw,22px);grid-template-columns:1fr;margin-top:clamp(14px,3vw,26px)}
+@media (min-width:720px){.chapters{grid-template-columns:1fr 1fr}}
+.chapter-card{
+  position:relative;background:#fff;border-radius:calc(var(--radius) + 6px);overflow:hidden;
+  box-shadow:var(--shadow);border:4px solid #fff;display:flex;flex-direction:column;
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.chapter-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(23,57,79,.16)}
+.chapter-art{position:relative;padding:0;display:block;background:linear-gradient(160deg,#e8fbee,#daf1ff)}
+.chapter-art svg{display:block;width:100%;height:auto}
+.chapter-art.insectart{background:linear-gradient(160deg,#fff0f7,#efe9ff)}
+.chapter-body{padding:clamp(14px,3vw,20px) clamp(16px,3vw,22px) clamp(18px,3vw,22px);display:flex;flex-direction:column;gap:.7rem;flex:1}
+.chapter-body .num{font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint)}
+.chapter-body h2{margin:0;font-size:clamp(1.2rem,3vw,1.42rem);line-height:1.2}
+.chapter-body p{margin:0;color:var(--ink-soft);font-size:.95rem;font-weight:600}
+.chapter-topics{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.1rem}
+.pill{background:var(--green-l);color:var(--green-d);font-size:.74rem;font-weight:900;padding:.34em .7em;border-radius:999px}
+.chapter-card.insect .pill{background:var(--purple-l);color:var(--purple-d)}
+.chapter-foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding-top:.4rem}
+.stars-mini{display:flex;gap:2px;font-size:1.05rem;letter-spacing:1px}
+.best{font-size:.8rem;font-weight:900;color:var(--ink-faint)}
+.howto{
+  margin-top:clamp(16px,3vw,26px);background:rgba(255,255,255,.86);border:3px dashed #cfe6f2;border-radius:var(--radius);
+  padding:clamp(14px,3vw,20px);display:grid;gap:.55rem;grid-template-columns:1fr;
+}
+@media(min-width:640px){.howto{grid-template-columns:repeat(3,1fr);gap:1rem}}
+.howto div{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;font-weight:700;color:var(--ink-soft)}
+.howto b{display:block;color:var(--ink);font-size:.98rem}
+.howto .ic{font-size:1.4rem;line-height:1}
+
+/* ---------- quiz chrome ---------- */
+.quiz-top{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.quiz-title{flex:1;min-width:0}
+.quiz-title span{display:block;font-weight:900;font-size:clamp(1rem,2.6vw,1.18rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quiz-title small{display:block;color:var(--ink-faint);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.score-pill{
+  display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:3px solid #ffe6a6;
+  color:var(--sun-d);font-weight:900;padding:.45em .9em;border-radius:999px;box-shadow:var(--shadow-sm);
+  font-size:clamp(.9rem,2.4vw,1rem);white-space:nowrap;
+}
+.progress{height:16px;background:#fff;border-radius:999px;box-shadow:inset 0 2px 6px rgba(23,57,79,.12);overflow:hidden;border:2px solid #fff}
+.progress-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,#4ecb7d,#35a7ef 55%,#8b6cf0);
+  transition:width .45s cubic-bezier(.2,.8,.3,1);
+  position:relative;
+}
+.progress-fill::after{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.38) 0 8px,rgba(255,255,255,0) 8px 18px);
+  animation:slide 1.1s linear infinite;
+}
+@keyframes slide{to{background-position:36px 0}}
+
+/* ---------- question card ---------- */
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);border:4px solid #fff}
+.qcard{margin-top:clamp(12px,2.4vw,18px);padding:clamp(14px,3vw,26px);animation:popIn .32s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes popIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.q-head{display:flex;flex-direction:column;gap:.5rem;margin-bottom:clamp(10px,2vw,16px)}
+.q-badge{
+  align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--purple-l);color:var(--purple-d);font-weight:900;font-size:.74rem;
+  letter-spacing:.1em;text-transform:uppercase;padding:.42em .85em;border-radius:999px;
+}
+.q-badge.g{background:var(--green-l);color:var(--green-d)}
+.q-badge.b{background:var(--blue-l);color:#1470a6}
+.q-badge.p{background:var(--pink-l);color:#b93e77}
+.q-prompt{margin:0;font-size:clamp(1.08rem,2.9vw,1.4rem);line-height:1.32;font-weight:900}
+.q-prompt .em{color:var(--green-d)}
+.q-note{margin:0;color:var(--ink-soft);font-size:.92rem;font-weight:700}
+
+/* ---------- stage / diagrams ---------- */
+.stage-wrap{display:flex;justify-content:center;margin:0 0 1rem}
+.stage{position:relative;width:100%;max-width:520px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,#f0fbff,#eefaf3);border:3px solid #e6f4fb}
+.stage svg{display:block;width:100%;height:100%}
+.stage.plain{background:transparent;border:0;border-radius:0;overflow:visible}
+.zone{
+  position:absolute;transform:translate(-50%,-50%);
+  min-width:74px;min-height:36px;padding:.3em .5em;
+  display:flex;align-items:center;justify-content:center;gap:.3rem;
+  background:rgba(255,255,255,.94);border:3px dashed #b9d9ea;border-radius:14px;
+  font-weight:900;font-size:clamp(.72rem,2.1vw,.92rem);color:#7f9db0;
+  box-shadow:0 4px 12px rgba(23,57,79,.10);cursor:pointer;
+  transition:transform .15s ease, background .15s ease, border-color .15s ease;
+  text-align:center;line-height:1.1;touch-action:manipulation;
+}
+.zone .zn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e9f4fa;color:#6d8ca0;font-size:.7rem}
+.zone.hot{border-color:var(--purple);background:#f4efff;transform:translate(-50%,-50%) scale(1.06)}
+.zone.filled{border-style:solid;border-color:var(--green);background:#effbf3;color:var(--green-d);box-shadow:0 6px 14px rgba(31,122,72,.18)}
+.zone.ok{border-color:var(--green);background:#e2f8ea}
+.zone.bad{border-color:var(--red);background:var(--red-l);animation:wiggle .4s}
+.zone.pop{animation:popIn .25s}
+@keyframes wiggle{0%,100%{transform:translate(-50%,-50%) rotate(0)}25%{transform:translate(-50%,-50%) rotate(-3deg)}75%{transform:translate(-50%,-50%) rotate(3deg)}}
+
+/* hotspot (click the part) */
+.hotspot{
+  position:absolute;transform:translate(-50%,-50%);width:clamp(38px,9vw,52px);aspect-ratio:1;border-radius:50%;
+  border:3px dashed #7b5cf0;background:rgba(255,255,255,.55);color:#5f45bd;font-weight:900;
+  display:grid;place-items:center;cursor:pointer;font-size:.9rem;
+  box-shadow:0 6px 14px rgba(95,69,189,.16);transition:transform .15s ease,background .15s ease;
+}
+.hotspot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(139,108,240,.35);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.85);opacity:.9}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+.hotspot:hover{transform:translate(-50%,-50%) scale(1.1);background:#fff}
+.hotspot.sel{background:var(--purple);color:#fff;border-style:solid}
+.hotspot.ok{background:var(--green);color:#fff;border-color:var(--green-d)}
+.hotspot.bad{background:var(--red);color:#fff;border-color:#b3252f}
+
+/* ---------- options ---------- */
+.options{display:grid;gap:.65rem;grid-template-columns:1fr}
+@media(min-width:560px){.options.two{grid-template-columns:1fr 1fr}}
+.opt{
+  display:flex;align-items:center;gap:.8rem;text-align:left;width:100%;
+  background:#fff;border:3px solid #e2eff6;border-radius:18px;padding:.85em 1em;
+  font-size:clamp(.98rem,2.4vw,1.05rem);font-weight:800;color:var(--ink);cursor:pointer;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease;
+  box-shadow:0 4px 0 #eef6fa;
+}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:#bfe0f0}
+.opt:disabled{cursor:default}
+.opt .key{
+  flex:0 0 auto;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  background:#eff7fb;color:#5d8095;font-weight:900;font-size:.95rem;
+}
+.opt.sel{border-color:var(--purple);background:#f7f4ff;box-shadow:0 4px 0 #e3dbff}
+.opt.sel .key{background:var(--purple);color:#fff}
+.opt.ok{border-color:var(--green);background:#ebfbf0;box-shadow:0 4px 0 #c8efd7}
+.opt.ok .key{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--red-l);box-shadow:0 4px 0 #ffd0d3}
+.opt.bad .key{background:var(--red);color:#fff}
+.opt.dim{opacity:.62}
+.tf-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;max-width:460px}
+.tf{
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1.1em .6em;
+  border-radius:22px;border:3px solid #e2eff6;background:#fff;font-weight:900;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 5px 0 #eef6fa;transition:transform .12s ease,border-color .12s
+}
+.tf span{font-size:1.7rem;line-height:1}
+.tf:hover:not(:disabled){transform:translateY(-2px)}
+.tf.sel{border-color:var(--purple);background:#f7f4ff}
+.tf.ok{border-color:var(--green);background:#ebfbf0}
+.tf.bad{border-color:var(--red);background:var(--red-l)}
+
+/* ---------- chips + pools + dropzones ---------- */
+.pool{
+  display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;align-items:center;
+  background:#f7fcff;border:3px dashed #cfe6f2;border-radius:20px;padding:.8rem;min-height:64px;
+  margin-bottom:1rem;
+}
+.pool.empty{opacity:.55}
+.pool-label{width:100%;text-align:center;font-size:.78rem;font-weight:900;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-faint);margin-bottom:.15rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:3px solid var(--purple);
+  color:var(--purple-d);border-radius:14px;padding:.5em .8em;font-weight:900;font-size:clamp(.86rem,2.2vw,.98rem);
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  box-shadow:0 4px 0 rgba(95,69,189,.22), 0 6px 12px rgba(23,57,79,.08);
+  transition:transform .12s ease,background .12s ease;
+  max-width:100%;
+}
+.chip:active{cursor:grabbing}
+.chip.sel{background:var(--purple);color:#fff;transform:scale(1.04)}
+.chip.dragging{opacity:.35}
+.chip.placed{border-color:#cfe3d8;color:var(--green-d);background:#fff;box-shadow:none}
+.chip.gone{display:none}
+.chip.ghost-clone{
+  position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg) scale(1.06);
+  box-shadow:0 14px 28px rgba(23,57,79,.28);margin:0;
+}
+.chip.ok{border-color:var(--green);background:#eafbf0;color:var(--green-d)}
+.chip.bad{border-color:var(--red);background:var(--red-l);color:#b3252f}
+
+/* label-question zone holds a chip */
+.zone .chip{border:none;background:transparent;box-shadow:none;padding:0;font-size:inherit;cursor:pointer}
+.zone.filled .chip{color:inherit}
+
+/* ---------- sort bins ---------- */
+.bins{display:grid;gap:.8rem;grid-template-columns:1fr}
+@media(min-width:620px){.bins.two{grid-template-columns:1fr 1fr}}
+.bin{
+  background:#f8fcff;border:3px dashed #cfe6f2;border-radius:20px;padding:.7rem;min-height:112px;
+  transition:border-color .15s,background .15s;
+}
+.bin.hot{border-color:var(--purple);background:#f6f1ff}
+.bin.ok{border-color:var(--green);background:#f0fbf4}
+.bin.bad{border-color:var(--red);background:#fff5f5}
+.bin-title{display:flex;align-items:center;gap:.45rem;font-weight:900;font-size:.9rem;color:var(--ink);margin-bottom:.5rem}
+.bin-title .dot{width:12px;height:12px;border-radius:50%;background:var(--green)}
+.bin.purple .dot{background:var(--purple)}
+.bin-chips{display:flex;flex-wrap:wrap;gap:.45rem;min-height:52px}
+
+/* ---------- order ---------- */
+.order-row{display:grid;gap:.6rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.order-row{grid-template-columns:repeat(4,1fr)}}
+.order-row.three{grid-template-columns:repeat(3,1fr)}
+.ocard{
+  position:relative;background:#fff;border:3px solid #e2eff6;border-radius:18px;padding:.6rem .5rem .5rem;
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;cursor:grab;touch-action:none;
+  box-shadow:0 5px 0 #eef6fa;transition:transform .12s,border-color .12s,box-shadow .12s;
+  user-select:none;-webkit-user-select:none;
+}
+.ocard:hover{border-color:#bfe0f0}
+.ocard.sel{border-color:var(--purple);background:#f8f5ff;transform:translateY(-3px)}
+.ocard.dragging{opacity:.4}
+.ocard.ok{border-color:var(--green);background:#eefbf3;box-shadow:0 5px 0 #c8efd7}
+.ocard.bad{border-color:var(--red);background:var(--red-l);box-shadow:0 5px 0 #ffd0d3;animation:wiggle2 .4s}
+@keyframes wiggle2{0%,100%{transform:rotate(0)}30%{transform:rotate(-2.5deg)}70%{transform:rotate(2.5deg)}}
+.ocard .ord{
+  position:absolute;top:-11px;left:-9px;width:28px;height:28px;border-radius:50%;background:var(--blue);
+  color:#fff;display:grid;place-items:center;font-weight:900;font-size:.85rem;box-shadow:0 3px 8px rgba(23,57,79,.2)
+}
+.ocard svg{width:100%;height:auto;max-height:74px}
+.ocard b{font-size:clamp(.72rem,1.9vw,.86rem);text-align:center;line-height:1.15;font-weight:900}
+.ocard small{font-size:.68rem;color:var(--ink-faint);font-weight:800;text-align:center}
+.ord-ctrl{display:flex;gap:.35rem;margin-top:.15rem}
+.ord-ctrl button{
+  width:26px;height:26px;border-radius:8px;border:2px solid #e2eff6;background:#fff;cursor:pointer;
+  display:grid;place-items:center;font-weight:900;color:#5d8095;font-size:.8rem;padding:0;
+}
+.ord-ctrl button:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ---------- match ---------- */
+.match-grid{display:grid;gap:.7rem;grid-template-columns:1fr 1fr;align-items:start}
+.match-col{display:flex;flex-direction:column;gap:.55rem}
+.match-col h4{margin:0 0 .1rem;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);text-align:center}
+.mitem{
+  display:flex;align-items:center;gap:.55rem;background:#fff;border:3px solid #e2eff6;border-radius:16px;
+  padding:.6em .7em;font-weight:800;font-size:clamp(.82rem,2.1vw,.94rem);cursor:pointer;text-align:left;
+  box-shadow:0 4px 0 #eef6fa;transition:transform .12s,border-color .12s,background .12s;line-height:1.2;
+  touch-action:none;
+}
+.mitem:hover{border-color:#bfe0f0;transform:translateY(-1px)}
+.mitem.sel{border-color:var(--purple);background:#f8f5ff}
+.mitem.linked{border-color:#b9e3c9}
+.mitem.ok{border-color:var(--green);background:#eefbf3}
+.mitem.bad{border-color:var(--red);background:var(--red-l)}
+.mitem .tag{
+  flex:0 0 auto;min-width:24px;height:24px;padding:0 5px;border-radius:8px;display:grid;place-items:center;
+  background:#eff7fb;color:#5d8095;font-size:.74rem;font-weight:900;
+}
+.mitem.linked .tag{background:var(--purple);color:#fff}
+.mitem-ic{flex:0 0 auto;width:30px;height:30px}
+
+/* every draggable / drop target must own the gesture on touch screens,
+   otherwise the browser turns the drag into a scroll and cancels it */
+[data-drag],[data-drop]{touch-action:none;-webkit-touch-callout:none}
+
+/* ---------- feedback ---------- */
+.feedback{
+  margin-top:1rem;border-radius:20px;padding:.9rem 1rem;display:flex;gap:.7rem;align-items:flex-start;
+  font-weight:800;animation:popIn .3s ease;border:3px solid transparent;
+}
+.feedback .fi{font-size:1.7rem;line-height:1}
+.feedback h5{margin:0 0 .18rem;font-size:1.02rem;font-weight:900}
+.feedback p{margin:0;font-size:.92rem;font-weight:700;color:var(--ink-soft);line-height:1.4}
+.feedback.good{background:#ecfbf1;border-color:#b7ecca;color:var(--green-d)}
+.feedback.mid{background:#fff8e3;border-color:#ffe1a1;color:#8a6100}
+.feedback.bad{background:#fff1f2;border-color:#ffc9cd;color:#b3252f}
+.feedback .praise{font-size:1.05rem}
+
+.q-actions{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.q-actions .spacer{flex:1}
+
+/* ---------- results ---------- */
+.result-hero{text-align:center;padding:clamp(8px,2vw,18px) 0}
+.result-hero h2{margin:.2em 0 .1em;font-size:clamp(1.5rem,4.4vw,2.1rem);line-height:1.15}
+.result-hero p{margin:.3em auto 0;color:var(--ink-soft);font-weight:700;max-width:46ch}
+.big-stars{font-size:clamp(2.2rem,8vw,3.2rem);letter-spacing:.1em;line-height:1;margin:.15em 0}
+.big-stars .star{display:inline-block;animation:starPop .5s cubic-bezier(.2,.9,.3,1.5) backwards}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.stars-3 .star:nth-child(1){animation-delay:.05s}.stars-3 .star:nth-child(2){animation-delay:.2s}.stars-3 .star:nth-child(3){animation-delay:.35s}
+.score-ring{
+  width:clamp(150px,40vw,190px);aspect-ratio:1;border-radius:50%;margin:0 auto;
+  display:grid;place-items:center;position:relative;
+  background:conic-gradient(var(--green) calc(var(--p,70) * 1%), #e9f2f7 0);
+  box-shadow:0 12px 26px rgba(23,57,79,.13);
+}
+.score-ring::before{content:"";position:absolute;inset:12px;background:#fff;border-radius:50%}
+.score-ring .in{position:relative;text-align:center;line-height:1}
+.score-ring .in b{display:block;font-size:clamp(2rem,7vw,2.7rem);font-weight:900;color:var(--ink)}
+.score-ring .in span{display:block;font-size:.78rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.35rem}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1.1rem 0}
+.stat{background:#f7fcff;border:3px solid #e6f4fb;border-radius:18px;padding:.7rem .4rem;text-align:center}
+.stat b{display:block;font-size:clamp(1.2rem,4vw,1.6rem);line-height:1.1}
+.stat span{display:block;font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);margin-top:.25rem}
+.stat.good b{color:var(--green-d)}.stat.bad b{color:#c73a44}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.4rem 0 1rem}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#fff6da,#ffe9f3);
+  border:3px solid #ffe1a1;border-radius:999px;padding:.5em .9em;font-weight:900;font-size:.85rem;color:#8a6100;
+  animation:popIn .4s backwards;
+}
+.badge.b1{border-color:#c8efd7;background:linear-gradient(135deg,#eafbf0,#f5fffa);color:var(--green-d)}
+.badge.b2{border-color:#e0d3ff;background:linear-gradient(135deg,#f3efff,#fbf8ff);color:var(--purple-d)}
+.review{margin-top:1.2rem}
+.review h3{font-size:1.05rem;margin:0 0 .6rem;display:flex;align-items:center;gap:.5rem}
+.review-item{
+  border:3px solid #eef4f8;border-radius:18px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fbfdfe;
+  display:flex;gap:.7rem;
+}
+.review-item .rn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#ffe4e6;color:#c73a44;display:grid;place-items:center;font-weight:900;font-size:.85rem}
+.review-item h4{margin:0 0 .3rem;font-size:.96rem;line-height:1.3}
+.review-item p{margin:.15rem 0;font-size:.88rem;color:var(--ink-soft);font-weight:700}
+.review-item .yours{color:#c73a44}
+.review-item .right{color:var(--green-d)}
+.review-item .why{color:var(--ink-soft);background:#f2f8fb;border-radius:12px;padding:.5em .6em;margin-top:.45rem;font-weight:700}
+.celebrate{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.celebrate i{position:absolute;width:11px;height:16px;border-radius:3px;top:-30px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.foot-note{text-align:center;color:var(--ink-faint);font-size:.78rem;font-weight:700;margin-top:2rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* mobile tweaks */
+@media (max-width:520px){
+  .zone{min-width:60px;font-size:.7rem;padding:.28em .4em}
+  .match-grid{gap:.45rem}
+  .mitem{padding:.5em .55em}
+  .stat-grid{gap:.4rem}
+  .qcard{padding:14px 12px}
+  .stage{border-radius:16px}
+}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <span class="d1" id="deco1"></span>
+  <span class="d2" id="deco2"></span>
+  <span class="d3" id="deco3"></span>
+  <span class="d4" id="deco4"></span>
+  <span class="d5" id="deco5"></span>
+</div>
+
+<div class="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen" id="screenHome">
+    <header class="hero">
+      <div class="hero-mascots" aria-hidden="true">
+        <svg viewBox="0 0 120 150" id="mascotPlant"></svg>
+        <svg viewBox="0 0 120 110" id="mascotBug"></svg>
+        <svg viewBox="0 0 120 150" id="mascotFlower"></svg>
+      </div>
+      <span class="kicker">🔬 Grade 4 · Science</span>
+      <h1>Science Adventure</h1>
+      <p>Explore plants and insects, then play two quiz chapters to collect 20 points and win badges!</p>
+    </header>
+
+    <div class="chapters">
+      <article class="chapter-card">
+        <div class="chapter-art" id="artPlant"></div>
+        <div class="chapter-body">
+          <div class="num">Chapter 1</div>
+          <h2>How Do Plants Grow?</h2>
+          <p>Roots, stems, leaves and flowers — learn how a tiny seed becomes a plant that makes its own food.</p>
+          <div class="chapter-topics">
+            <span class="pill">Parts of a plant</span>
+            <span class="pill">Seeds &amp; sprouting</span>
+            <span class="pill">What plants need</span>
+          </div>
+          <div class="chapter-foot">
+            <button class="btn" data-start="plants">Start Chapter 1 🌱</button>
+            <span class="best" id="bestPlants"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="chapter-card insect">
+        <div class="chapter-art insectart" id="artInsect"></div>
+        <div class="chapter-body">
+          <div class="num">Chapter 2</div>
+          <h2>How Do Insects Grow?</h2>
+          <p>Head, thorax, abdomen and six legs — follow butterflies and grasshoppers as they change and grow.</p>
+          <div class="chapter-topics">
+            <span class="pill">Insect body parts</span>
+            <span class="pill">Life cycles</span>
+            <span class="pill">Metamorphosis</span>
+          </div>
+          <div class="chapter-foot">
+            <button class="btn purple" data-start="insects">Start Chapter 2 🦋</button>
+            <span class="best" id="bestInsects"></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="howto">
+      <div><span class="ic">🖱️</span><span><b>Drag or tap</b>Drag the labels to the boxes — or tap a label, then tap a box.</span></div>
+      <div><span class="ic">✅</span><span><b>Check answers</b>Nothing is marked until you press “Check answer”.</span></div>
+      <div><span class="ic">🏅</span><span><b>Collect 20 points</b>10 questions in each chapter, then see your stars.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="screenQuiz" hidden>
+    <div class="quiz-top">
+      <button class="icon-btn" id="btnQuit" aria-label="Back to chapters">←</button>
+      <div class="quiz-title">
+        <span id="qChapName">Chapter 1</span>
+        <small id="qCounter">Question 1 of 10</small>
+      </div>
+      <div class="score-pill"><span aria-hidden="true">⭐</span><span id="qScore">0</span>/10</div>
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+      <div class="progress-fill" id="qProgress"></div>
+    </div>
+    <div class="panel qcard" id="qCard"></div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="screen" id="screenResults" hidden>
+    <div class="panel qcard" id="rCard"></div>
+  </section>
+
+  <p class="foot-note">Science Adventure · Grade 4 · Made for young scientists 🌍</p>
+</div>
+
+<div class="celebrate" id="confetti" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   ART — all illustrations are hand-written inline SVG
+   ============================================================ */
+const ART = {};
+
+/* ---------- plant diagram (label activity + hotspot) ---------- */
+ART.plantDiagram = () => `
+<svg viewBox="0 0 600 480" role="img" aria-label="A plant showing roots under the soil, a stem, two leaves and a flower">
+  <defs>
+    <linearGradient id="pdSoil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a97a4c"/><stop offset="1" stop-color="#7d5230"/>
+    </linearGradient>
+    <linearGradient id="pdLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#71d38a"/><stop offset="1" stop-color="#2c9a57"/>
+    </linearGradient>
+    <radialGradient id="pdSun" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff3ae"/><stop offset="1" stop-color="#ffc93c"/>
+    </radialGradient>
+    <radialGradient id="pdPetal" cx=".4" cy=".3" r=".8">
+      <stop offset="0" stop-color="#ffc3dd"/><stop offset="1" stop-color="#ff7ab6"/>
+    </radialGradient>
+  </defs>
+  <circle cx="520" cy="70" r="42" fill="url(#pdSun)" opacity=".85"/>
+  <g stroke="#ffd766" stroke-width="6" stroke-linecap="round" opacity=".8">
+    <path d="M520 8v-14"/><path d="M520 146v10"/><path d="M456 70h-12"/><path d="M588 70h-8"/>
+    <path d="M474 24l-8-8"/><path d="M566 116l8 8"/>
+  </g>
+  <rect x="0" y="352" width="600" height="128" fill="url(#pdSoil)"/>
+  <path d="M0 356 q30 -16 60 -4 q28 12 56 0 q30 -14 60 0 q28 12 56 0 q30 -14 60 0 q28 12 56 0 q30 -14 60 0 q28 12 56 0 q30 -14 40 -2 v18 H0Z" fill="#94653c"/>
+  <g fill="#7fbf4d">
+    <path d="M96 356 c-4 -22 6 -34 16 -40 -2 18 -6 30 -16 40Z"/>
+    <path d="M120 356 c2 -18 12 -28 20 -30 -6 14 -8 22 -20 30Z"/>
+    <path d="M470 356 c-4 -22 6 -34 16 -40 -2 18 -6 30 -16 40Z"/>
+  </g>
+  <!-- roots -->
+  <g stroke="#8a5a34" stroke-width="9" fill="none" stroke-linecap="round">
+    <path d="M300 354 C296 392 282 408 264 432"/>
+    <path d="M300 354 C306 392 320 410 342 430"/>
+    <path d="M300 358 L300 458"/>
+  </g>
+  <g stroke="#a8764c" stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M290 396 C272 404 260 404 246 400"/>
+    <path d="M312 404 C330 414 344 414 358 408"/>
+    <path d="M300 428 C284 440 274 442 264 440"/>
+    <path d="M300 434 C316 446 328 448 340 444"/>
+  </g>
+  <!-- stem -->
+  <path d="M300 356 C292 306 310 250 300 190" stroke="#3fa369" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="M300 356 C292 306 310 250 300 190" stroke="#66c98a" stroke-width="8" fill="none" stroke-linecap="round" opacity=".6"/>
+  <!-- leaves -->
+  <g transform="translate(300,292) rotate(6)">
+    <path d="M0 0 C -40 -38 -104 -32 -136 -4 C -102 26 -40 28 0 0Z" fill="url(#pdLeaf)"/>
+    <path d="M-4 2 C -48 -4 -96 -4 -128 -3" stroke="#1e7a44" stroke-width="4" fill="none" opacity=".55"/>
+    <g stroke="#1e7a44" stroke-width="2.4" opacity=".4" fill="none">
+      <path d="M-40 -2 L-48 -18"/><path d="M-70 -3 L-78 -18"/><path d="M-70 -3 L-76 10"/><path d="M-40 -2 L-46 10"/>
+    </g>
+  </g>
+  <g transform="translate(300,232) rotate(-8)">
+    <path d="M0 0 C 40 -36 104 -30 136 -4 C 102 26 40 28 0 0Z" fill="url(#pdLeaf)"/>
+    <path d="M4 2 C 48 -4 96 -4 128 -3" stroke="#1e7a44" stroke-width="4" fill="none" opacity=".55"/>
+    <g stroke="#1e7a44" stroke-width="2.4" opacity=".4" fill="none">
+      <path d="M40 -2 L48 -18"/><path d="M70 -3 L78 -18"/><path d="M70 -3 L76 10"/><path d="M40 -2 L46 10"/>
+    </g>
+  </g>
+  <!-- flower -->
+  <g transform="translate(300,150)">
+    <g fill="url(#pdPetal)">
+      <ellipse cx="0" cy="-40" rx="26" ry="34"/>
+      <ellipse cx="0" cy="40" rx="26" ry="34"/>
+      <ellipse cx="-40" cy="0" rx="34" ry="26"/>
+      <ellipse cx="40" cy="0" rx="34" ry="26"/>
+      <ellipse cx="-29" cy="-29" rx="24" ry="24"/>
+      <ellipse cx="29" cy="-29" rx="24" ry="24"/>
+      <ellipse cx="-29" cy="29" rx="24" ry="24"/>
+      <ellipse cx="29" cy="29" rx="24" ry="24"/>
+    </g>
+    <circle cx="0" cy="0" r="27" fill="#ffd24a"/>
+    <circle cx="0" cy="0" r="27" fill="none" stroke="#e8a700" stroke-width="3"/>
+    <g fill="#e8a700" opacity=".7">
+      <circle cx="-9" cy="-8" r="3.4"/><circle cx="8" cy="-6" r="3.4"/><circle cx="0" cy="9" r="3.4"/>
+    </g>
+  </g>
+</svg>`;
+
+/* ---------- ant diagram ---------- */
+ART.antDiagram = () => `
+<svg viewBox="0 0 600 480" role="img" aria-label="A cartoon ant seen from the side, with a head, thorax, abdomen, six legs and two antennae">
+  <defs>
+    <linearGradient id="anBody" x1=".2" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#b07a50"/><stop offset="1" stop-color="#6b4326"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="300" cy="456" rx="248" ry="18" fill="#e4f0e8"/>
+  <g stroke="#4b2d18" stroke-width="7" fill="none" stroke-linecap="round" opacity=".45">
+    <path d="M286 300 L250 344 L212 418"/>
+    <path d="M300 306 L298 356 L296 430"/>
+    <path d="M316 302 L356 344 L396 416"/>
+  </g>
+  <ellipse cx="452" cy="300" rx="78" ry="58" fill="url(#anBody)"/>
+  <path d="M414 262 q22 40 2 78" stroke="#4b2d18" stroke-width="4" opacity=".3" fill="none"/>
+  <path d="M456 248 q26 52 12 104" stroke="#4b2d18" stroke-width="4" opacity=".24" fill="none"/>
+  <ellipse cx="430" cy="278" rx="26" ry="15" fill="#fff" opacity=".2"/>
+  <circle cx="366" cy="294" r="16" fill="#7d502e"/>
+  <circle cx="390" cy="298" r="13" fill="#7d502e"/>
+  <ellipse cx="300" cy="290" rx="54" ry="46" fill="url(#anBody)"/>
+  <ellipse cx="288" cy="272" rx="22" ry="12" fill="#fff" opacity=".18"/>
+  <g stroke="#6b4326" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M260 314 L226 358 L192 424"/>
+    <path d="M292 328 L290 374 L290 434"/>
+    <path d="M332 316 L370 358 L406 428"/>
+  </g>
+  <g fill="#5b3a20">
+    <circle cx="192" cy="424" r="6.5"/><circle cx="290" cy="434" r="6.5"/><circle cx="406" cy="428" r="6.5"/>
+  </g>
+  <circle cx="186" cy="266" r="48" fill="url(#anBody)"/>
+  <circle cx="166" cy="246" r="11" fill="#fff"/><circle cx="163" cy="248" r="5.5" fill="#2b1a0e"/>
+  <path d="M162 288 q20 15 38 3" stroke="#3d2413" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M146 276 q-16 6 -12 18 q12 4 19 -8" fill="#5b3a20"/>
+  <g stroke="#5b3a20" stroke-width="6.5" fill="none" stroke-linecap="round">
+    <path d="M162 226 C 138 194 116 168 94 154"/>
+    <path d="M190 220 C 178 188 170 160 160 136"/>
+  </g>
+  <circle cx="94" cy="154" r="7.5" fill="#5b3a20"/>
+  <circle cx="160" cy="136" r="7.5" fill="#5b3a20"/>
+</svg>`;
+
+/* ---------- pale plant in the dark ---------- */
+ART.plantDark = () => `
+<svg viewBox="0 0 600 420" role="img" aria-label="A pale, drooping plant in a pot inside a dark room">
+  <defs>
+    <linearGradient id="dkBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3550"/><stop offset="1" stop-color="#161d2e"/>
+    </linearGradient>
+    <linearGradient id="dkPot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d98b5a"/><stop offset="1" stop-color="#b4663a"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#dkBg)"/>
+  <g stroke="#3d4a68" stroke-width="2" opacity=".7">
+    <path d="M0 340 H600"/><rect x="60" y="60" width="150" height="110" rx="8" fill="none"/>
+  </g>
+  <circle cx="135" cy="115" r="30" fill="#5a6785"/>
+  <path d="M105 145 L165 85" stroke="#ff7a7a" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(420,60)">
+    <circle r="34" fill="#5a6785"/>
+    <g stroke="#5a6785" stroke-width="6" stroke-linecap="round" opacity=".8">
+      <path d="M0 -48v-12"/><path d="M0 48v10"/><path d="M-48 0h-10"/><path d="M48 0h8"/>
+    </g>
+    <path d="M-24 -24 L24 24" stroke="#ff7a7a" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="300" cy="392" rx="120" ry="16" fill="#000" opacity=".35"/>
+  <path d="M300 336 C 292 300 286 280 268 262" stroke="#a9bd7f" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <path d="M300 336 C 306 296 310 272 322 250" stroke="#a9bd7f" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <g fill="#b9c78c">
+    <path d="M270 268 C 232 262 214 244 218 232 C 246 228 268 244 272 262Z"/>
+    <path d="M268 296 C 236 300 218 292 216 280 C 240 274 262 282 270 292Z"/>
+    <path d="M320 252 C 348 240 366 246 368 258 C 350 270 330 266 322 258Z"/>
+  </g>
+  <path d="M232 336 H368 L352 400 H248Z" fill="url(#dkPot)"/>
+  <rect x="226" y="322" width="148" height="24" rx="10" fill="#e09a68"/>
+  <path d="M248 400 h104" stroke="#8f4a24" stroke-width="6" stroke-linecap="round"/>
+</svg>`;
+
+/* ---------- three creatures (identify the insect) ---------- */
+ART.creatureRow = () => `
+<svg viewBox="0 0 600 260" role="img" aria-label="Three small animals: a butterfly, a spider and a snail">
+  <g transform="translate(100,130)">
+    <circle cx="0" cy="0" r="86" fill="#eef9f1"/>
+    <g transform="translate(-42,-52) scale(.84)">
+      <path d="M50 52 C 34 26 12 22 10 40 C 8 56 30 62 50 56Z" fill="#ff8fc4"/>
+      <path d="M50 52 C 66 26 88 22 90 40 C 92 56 70 62 50 56Z" fill="#ff8fc4"/>
+      <path d="M50 58 C 34 66 18 78 26 88 C 34 96 48 78 50 66Z" fill="#ffb3d6"/>
+      <path d="M50 58 C 66 66 82 78 74 88 C 66 96 52 78 50 66Z" fill="#ffb3d6"/>
+      <ellipse cx="50" cy="56" rx="4.5" ry="19" fill="#5a4535"/>
+      <path d="M48 40 C 42 30 38 26 34 24" stroke="#5a4535" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M52 40 C 58 30 62 26 66 24" stroke="#5a4535" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="34" cy="24" r="3" fill="#5a4535"/><circle cx="66" cy="24" r="3" fill="#5a4535"/>
+      <circle cx="28" cy="34" r="3.5" fill="#fff"/><circle cx="72" cy="34" r="3.5" fill="#fff"/>
+    </g>
+  </g>
+  <g transform="translate(300,130)">
+    <circle cx="0" cy="0" r="86" fill="#f2f0fb"/>
+    <g transform="translate(0,-6)">
+      <ellipse cx="0" cy="20" rx="34" ry="30" fill="#6d5bd0"/>
+      <circle cx="0" cy="-22" r="20" fill="#7d6bdd"/>
+      <circle cx="-8" cy="-26" r="4.5" fill="#fff"/><circle cx="8" cy="-26" r="4.5" fill="#fff"/>
+      <g stroke="#57489f" stroke-width="4.5" fill="none" stroke-linecap="round">
+        <path d="M-28 8 L-58 -10"/><path d="M-32 22 L-64 18"/><path d="M-30 36 L-56 50"/>
+        <path d="M28 8 L58 -10"/><path d="M32 22 L64 18"/><path d="M30 36 L56 50"/>
+        <path d="M-28 8 L-58 -10"/><path d="M28 8 L58 -10"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(500,130)">
+    <circle cx="0" cy="0" r="86" fill="#fff6e8"/>
+    <g transform="translate(0,20)">
+      <path d="M-46 14 C -46 -30 -20 -46 6 -46 C 30 -46 44 -26 44 6 C 44 30 20 34 -8 30Z" fill="#f4c26b" stroke="#d59a3f" stroke-width="4"/>
+      <path d="M-30 -20 C -12 -34 12 -34 26 -20" stroke="#d59a3f" stroke-width="4" fill="none"/>
+      <path d="M-6 30 C -6 44 -20 50 -34 46" stroke="#cbb08a" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g stroke="#d59a3f" stroke-width="4" stroke-linecap="round">
+        <path d="M-14 -44 L-24 -66"/><path d="M6 -46 L10 -68"/>
+      </g>
+      <circle cx="-18" cy="-52" r="4" fill="#d59a3f"/><circle cx="12" cy="-54" r="4" fill="#d59a3f"/>
+      <circle cx="16" cy="-18" r="6" fill="#fff"/><circle cx="18" cy="-18" r="3" fill="#3d3222"/>
+    </g>
+  </g>
+</svg>`;
+
+/* ---------- small icons 100x100 ---------- */
+ART.egg = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M300 380" fill="none"/><path d="M50 16 C 64 16 78 42 78 60 a28 28 0 0 1 -56 0 C 22 42 36 16 50 16Z" fill="#fdf8ea" stroke="#d8c9a8" stroke-width="3.5"/><ellipse cx="40" cy="50" rx="7" ry="10" fill="#fff" opacity=".8"/><path d="M18 82 q32 -14 64 0" stroke="#6cc47f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+ART.caterpillar = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#7ccf6a"><circle cx="24" cy="64" r="13"/><circle cx="42" cy="58" r="14"/><circle cx="60" cy="62" r="13"/><circle cx="76" cy="56" r="11"/></g><g fill="#9bdc86"><circle cx="24" cy="60" r="7"/><circle cx="42" cy="54" r="8"/><circle cx="60" cy="58" r="7"/></g><circle cx="20" cy="60" r="2.6" fill="#3c5a2e"/><circle cx="28" cy="58" r="2.6" fill="#3c5a2e"/><path d="M20 68 q10 6 20 0" stroke="#3c5a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 48 L18 40 M30 46 L32 38" stroke="#3c5a2e" stroke-width="2.6" stroke-linecap="round"/><path d="M8 78 h84" stroke="#cfe6c2" stroke-width="4" stroke-linecap="round"/></svg>`;
+ART.chrysalis = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 22 Q50 12 94 20" stroke="#b08a5a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 18 v10" stroke="#8a6a42" stroke-width="2.5"/><path d="M50 28 C 64 36 66 56 60 72 C 56 84 44 84 40 72 C 34 56 36 36 50 28Z" fill="#8fd4a4" stroke="#4f9b68" stroke-width="3.5"/><g fill="#c8f0d4"><circle cx="48" cy="52" r="3"/><circle cx="56" cy="62" r="3"/><circle cx="45" cy="66" r="2.6"/></g><path d="M44 34 C 36 30 32 26 30 22" stroke="#4f9b68" stroke-width="2.6" fill="none"/></svg>`;
+ART.butterfly = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 50 C 34 24 12 20 10 38 C 8 54 30 60 50 54Z" fill="#ff8fc4"/><path d="M50 50 C 66 24 88 20 90 38 C 92 54 70 60 50 54Z" fill="#ff8fc4"/><path d="M50 56 C 34 64 18 76 26 86 C 34 94 48 76 50 64Z" fill="#ffb3d6"/><path d="M50 56 C 66 64 82 76 74 86 C 66 94 52 76 50 64Z" fill="#ffb3d6"/><circle cx="70" cy="40" r="5" fill="#fff" opacity=".75"/><circle cx="30" cy="40" r="5" fill="#fff" opacity=".75"/><ellipse cx="50" cy="54" rx="4" ry="18" fill="#5a4535"/><path d="M48 38 C 42 28 38 24 34 22" stroke="#5a4535" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M52 38 C 58 28 62 24 66 22" stroke="#5a4535" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="34" cy="22" r="2.6" fill="#5a4535"/><circle cx="66" cy="22" r="2.6" fill="#5a4535"/></svg>`;
+ART.hoppers = (n) => `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(0,4)"><path d="M18 26 L20 74" stroke="#4f8f3f" stroke-width="4" stroke-linecap="round"/><path d="M18 34 C 4 28 2 44 10 46 C 16 44 18 40 18 36Z" fill="#7ccf6a"/><ellipse cx="16" cy="22" rx="7" ry="6" fill="#4f8f3f"/><path d="M10 52 h16" stroke="#e8c7a0" stroke-width="3"/><g transform="translate(${n === 3 ? 40 : 62},36)"><ellipse cx="0" cy="26" rx="26" ry="15" fill="#8fd06f" transform="rotate(-12)"/><circle cx="-24" cy="16" r="11" fill="#9ade78"/><circle cx="-28" cy="12" r="2.6" fill="#2f4a22"/><path d="M-30 22 q6 5 12 1" stroke="#2f4a22" stroke-width="2.4" fill="none" stroke-linecap="round"/><g stroke="#4f8f3f" stroke-width="3" fill="none" stroke-linecap="round"><path d="M-6 34 L-10 48"/><path d="M6 32 L6 47"/><path d="M18 30 L24 45"/><path d="M-18 30 L-22 44"/></g><path d="M-32 6 L-42 -6" stroke="#4f8f3f" stroke-width="2.6" stroke-linecap="round"/><path d="M22 20 L36 10" stroke="#4f8f3f" stroke-width="3" stroke-linecap="round"/></g></g></svg>`;
+ART.hopperEggs = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 58 q26 -12 50 0 q24 12 50 0 v42 H0Z" fill="#c3a173" opacity=".5"/><g fill="#fdf6e3" stroke="#d8c9a8" stroke-width="3"><ellipse cx="34" cy="66" rx="9" ry="13" transform="rotate(-12 34 66)"/><ellipse cx="52" cy="70" rx="9" ry="13" transform="rotate(6 52 70)"/><ellipse cx="70" cy="64" rx="9" ry="13" transform="rotate(-6 70 64)"/></g><path d="M0 58 q26 -12 50 0 q24 12 50 0" stroke="#8a6a42" stroke-width="4" fill="none"/></svg>`;
+ART.seed = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="54" rx="30" ry="22" transform="rotate(-18 50 54)" fill="#a9743f"/><ellipse cx="44" cy="48" rx="12" ry="7" transform="rotate(-18 44 48)" fill="#c99a68" opacity=".85"/><path d="M24 76 q26 8 52 0" stroke="#c3a173" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
+ART.rootGrow = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 40 h100" stroke="#c3a173" stroke-width="5"/><ellipse cx="50" cy="36" rx="22" ry="15" fill="#a9743f"/><path d="M50 50 C 48 62 44 72 38 84" stroke="#e0c9a8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M47 64 L38 70" stroke="#e0c9a8" stroke-width="3.4" stroke-linecap="round"/><path d="M45 74 L36 78" stroke="#e0c9a8" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+ART.shootGrow = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 66 h100" stroke="#c3a173" stroke-width="5"/><ellipse cx="50" cy="62" rx="20" ry="13" fill="#a9743f"/><path d="M50 56 C 50 44 50 32 50 22" stroke="#63c47f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 26 C 42 20 36 20 32 24 C 38 30 44 30 50 28Z" fill="#7dd694"/></svg>`;
+ART.seedling = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 70 h100" stroke="#c3a173" stroke-width="5"/><path d="M50 68 C 48 52 50 40 50 30" stroke="#4fae6d" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M50 36 C 36 34 26 26 26 18 C 40 16 50 26 50 36Z" fill="#7dd694"/><path d="M50 32 C 64 30 74 22 74 14 C 60 12 50 22 50 32Z" fill="#63c47f"/><path d="M40 70 h20" stroke="#c3a173" stroke-width="4"/></svg>`;
+ART.ladybug = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><g><ellipse cx="50" cy="58" rx="34" ry="30" fill="#e8453c"/><path d="M50 28 v60" stroke="#7a1d18" stroke-width="4"/><circle cx="34" cy="48" r="6" fill="#2b1414"/><circle cx="66" cy="48" r="6" fill="#2b1414"/><circle cx="36" cy="70" r="5" fill="#2b1414"/><circle cx="64" cy="70" r="5" fill="#2b1414"/><path d="M22 40 C 30 22 70 22 78 40 C 70 28 30 28 22 40Z" fill="#2b1414"/><circle cx="50" cy="26" r="14" fill="#2b1414"/><circle cx="44" cy="22" r="3" fill="#fff"/><circle cx="56" cy="22" r="3" fill="#fff"/><g stroke="#2b1414" stroke-width="3.4" stroke-linecap="round"><path d="M46 16 L40 4"/><path d="M54 16 L60 4"/><path d="M22 60 L8 66"/><path d="M22 74 L8 82"/><path d="M78 60 L92 66"/><path d="M78 74 L92 82"/></g></g></svg>`;
+ART.bee = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="54" cy="62" rx="30" ry="22" fill="#ffcf3f"/><path d="M40 44 q4 36 2 36 M54 40 q4 44 2 44 M68 44 q4 34 0 34" stroke="#2b2118" stroke-width="6" fill="none" opacity=".85"/><ellipse cx="34" cy="42" rx="17" ry="13" transform="rotate(-25 34 42)" fill="#eef7ff" opacity=".9" stroke="#bcd6e6" stroke-width="2"/><circle cx="26" cy="62" r="13" fill="#2b2118"/><circle cx="21" cy="58" r="3.4" fill="#fff"/><path d="M18 68 q7 5 13 1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 48 L18 38" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/><path d="M84 56 l10 -6 M84 62 l12 0" stroke="#2b2118" stroke-width="2.6" stroke-linecap="round"/></svg>`;
+ART.antIcon = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="68" cy="66" rx="22" ry="17" fill="#8a5a34"/><circle cx="46" cy="60" r="12" fill="#8a5a34"/><circle cx="26" cy="52" r="14" fill="#8a5a34"/><circle cx="21" cy="48" r="3" fill="#fff"/><g stroke="#6b4326" stroke-width="3" fill="none" stroke-linecap="round"><path d="M42 70 L34 86"/><path d="M50 72 L48 88"/><path d="M58 70 L66 86"/><path d="M20 38 C 14 28 10 24 6 22"/><path d="M26 38 C 24 28 22 24 18 20"/></g></svg>`;
+ART.dragonfly = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 40 C 40 20 16 16 12 30 C 10 42 32 48 50 44Z" fill="#a8e4f2" opacity=".92" stroke="#6bb8cc" stroke-width="2"/><path d="M50 40 C 60 20 84 16 88 30 C 90 42 68 48 50 44Z" fill="#a8e4f2" opacity=".92" stroke="#6bb8cc" stroke-width="2"/><path d="M50 46 C 42 58 26 66 22 58 C 20 50 38 44 50 48Z" fill="#c8eef8" opacity=".9" stroke="#6bb8cc" stroke-width="2"/><path d="M50 46 C 58 58 74 66 78 58 C 80 50 62 44 50 48Z" fill="#c8eef8" opacity=".9" stroke="#6bb8cc" stroke-width="2"/><ellipse cx="50" cy="52" rx="5" ry="20" fill="#3f7f8f"/><circle cx="50" cy="32" r="9" fill="#3f7f8f"/><circle cx="46" cy="30" r="3" fill="#fff"/><circle cx="54" cy="30" r="3" fill="#fff"/><path d="M50 74 v14" stroke="#3f7f8f" stroke-width="4" stroke-linecap="round"/></svg>`;
+ART.sun = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="26" fill="#ffc93c"/><g stroke="#ffb300" stroke-width="7" stroke-linecap="round"><path d="M50 10v14"/><path d="M50 76v14"/><path d="M10 50h14"/><path d="M76 50h14"/><path d="M22 22l10 10"/><path d="M68 68l10 10"/><path d="M78 22 68 32"/><path d="M32 68 22 78"/></g><circle cx="42" cy="45" r="3.4" fill="#8a6100"/><circle cx="58" cy="45" r="3.4" fill="#8a6100"/><path d="M42 58 q8 7 16 0" stroke="#8a6100" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+ART.water = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 12 C 68 36 78 50 78 62 A 28 28 0 0 1 22 62 C 22 50 32 36 50 12Z" fill="#5cc3f0"/><path d="M38 52 C 34 60 36 68 42 72" stroke="#cdeeff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="42" cy="64" r="3" fill="#fff" opacity=".9"/></svg>`;
+ART.air = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#7fd1e8" stroke-width="7" fill="none" stroke-linecap="round"><path d="M14 36 h44 a12 12 0 1 0 -12 -14"/><path d="M14 54 h58 a12 12 0 1 1 -12 14"/><path d="M14 72 h32"/></g></svg>`;
+ART.soil = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M6 54 q22 -12 44 0 q22 12 44 0 v40 H6Z" fill="#a97a4c"/><path d="M6 54 q22 -12 44 0 q22 12 44 0" stroke="#8a5a34" stroke-width="4" fill="none"/><g fill="#8a5a34" opacity=".7"><circle cx="28" cy="70" r="4"/><circle cx="52" cy="80" r="5"/><circle cx="72" cy="66" r="3.6"/></g><path d="M32 52 C 32 42 38 34 44 32 C 44 42 40 48 32 52Z" fill="#7dcf6a"/></svg>`;
+ART.tv = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="26" width="80" height="52" rx="9" fill="#5f6b7f"/><rect x="18" y="34" width="64" height="36" rx="5" fill="#9fd7f2"/><path d="M42 26 L50 12 L58 26" stroke="#5f6b7f" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="34" y="80" width="32" height="6" rx="3" fill="#5f6b7f"/></svg>`;
+ART.toy = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="42" width="46" height="26" rx="8" fill="#ff7f6b"/><circle cx="30" cy="74" r="9" fill="#38424f"/><circle cx="56" cy="74" r="9" fill="#38424f"/><rect x="26" y="34" width="22" height="10" rx="4" fill="#ffb2a6"/><circle cx="72" cy="40" r="10" fill="#ffd24a"/></svg>`;
+ART.icecream = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M34 46 h32 l-14 42Z" fill="#e8bf8a"/><circle cx="50" cy="34" r="18" fill="#ff9ec4"/><circle cx="38" cy="42" r="13" fill="#fff3d6"/><circle cx="62" cy="42" r="13" fill="#a8e0c0"/><path d="M30 30 q20 -22 40 0" stroke="#ff7ab6" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+ART.sprout = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 V44" stroke="#4fae6d" stroke-width="6" stroke-linecap="round"/><path d="M50 60 C 32 58 20 48 20 36 C 40 34 50 46 50 60Z" fill="#7dd694"/><path d="M50 52 C 68 50 80 40 80 28 C 60 26 50 38 50 52Z" fill="#63c47f"/></svg>`;
+ART.leafIcon = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M18 78 C 14 44 40 16 84 14 C 82 56 54 84 18 78Z" fill="#6fce89"/><path d="M22 76 C 40 58 58 40 80 20" stroke="#227a45" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#227a45" stroke-width="2.6" opacity=".6"><path d="M38 62 L34 46"/><path d="M52 48 L58 36"/><path d="M44 56 L58 58"/><path d="M58 42 L48 40"/></g></svg>`;
+ART.rootIcon = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 16 C 50 40 50 56 50 84" stroke="#c08a54" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M50 40 C 38 46 30 56 26 70" stroke="#c08a54" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 46 C 62 52 70 62 74 76" stroke="#c08a54" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M50 66 C 42 72 38 80 36 88" stroke="#d8ab7c" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+ART.stemIcon = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 88 C 46 66 54 42 50 18" stroke="#4fae6d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M50 40 C 38 38 30 30 28 22 C 40 22 48 30 50 40Z" fill="#7dd694"/><path d="M50 58 C 62 56 70 48 72 40 C 60 40 52 48 50 58Z" fill="#63c47f"/></svg>`;
+ART.flowerIcon = () => `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#ff9ec4"><ellipse cx="50" cy="26" rx="13" ry="16"/><ellipse cx="50" cy="70" rx="13" ry="16"/><ellipse cx="26" cy="48" rx="16" ry="13"/><ellipse cx="74" cy="48" rx="16" ry="13"/></g><circle cx="50" cy="48" r="13" fill="#ffd24a"/></svg>`;
+
+/* ---------- mascots ---------- */
+ART.mascotPlant = () => `
+<svg viewBox="0 0 120 150" aria-hidden="true">
+  <ellipse cx="60" cy="143" rx="36" ry="6" fill="#000" opacity=".08"/>
+  <path d="M52 96 C 46 78 40 70 30 62" stroke="#4fae6d" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M68 96 C 74 76 82 68 92 60" stroke="#4fae6d" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <g fill="#7dd694"><path d="M32 64 C 14 60 6 46 10 36 C 26 40 32 52 32 64Z"/><path d="M90 62 C 108 56 116 42 112 32 C 96 38 90 50 90 62Z"/></g>
+  <g fill="#63c47f"><path d="M36 92 C 14 92 4 78 8 68 C 26 70 36 80 36 92Z"/><path d="M86 92 C 108 90 118 76 114 66 C 96 70 86 80 86 92Z"/></g>
+  <g fill="#ffd24a"><circle cx="60" cy="46" r="22"/></g>
+  <g fill="#ff9ec4"><ellipse cx="60" cy="16" rx="11" ry="14"/><ellipse cx="60" cy="76" rx="11" ry="14"/><ellipse cx="30" cy="46" rx="14" ry="11"/><ellipse cx="90" cy="46" rx="14" ry="11"/></g>
+  <circle cx="60" cy="46" r="19" fill="#ffdf7a"/>
+  <circle cx="53" cy="43" r="2.6" fill="#7a5a00"/><circle cx="67" cy="43" r="2.6" fill="#7a5a00"/>
+  <path d="M53 52 q7 6 14 0" stroke="#7a5a00" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M28 108 h64 l-8 34 H36Z" fill="#e58a54"/>
+  <rect x="24" y="100" width="72" height="14" rx="7" fill="#f2a06a"/>
+  <path d="M46 132 h28" stroke="#c46a34" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+
+ART.mascotBug = () => `
+<svg viewBox="0 0 120 110" aria-hidden="true">
+  <g>
+    <path d="M60 56 C 40 22 12 16 8 38 C 6 58 34 66 60 60Z" fill="#ff8fc4"/>
+    <path d="M60 56 C 80 22 108 16 112 38 C 114 58 86 66 60 60Z" fill="#ff8fc4"/>
+    <path d="M60 62 C 40 74 20 92 30 102 C 40 110 56 84 60 70Z" fill="#ffb3d6"/>
+    <path d="M60 62 C 80 74 100 92 90 102 C 80 110 64 84 60 70Z" fill="#ffb3d6"/>
+    <circle cx="88" cy="44" r="6" fill="#fff" opacity=".8"/><circle cx="32" cy="44" r="6" fill="#fff" opacity=".8"/>
+    <circle cx="60" cy="60" r="3.4" fill="#e05a95"/><circle cx="60" cy="72" r="3.4" fill="#e05a95"/>
+    <ellipse cx="60" cy="56" rx="6" ry="22" fill="#5a4535"/>
+    <circle cx="52" cy="40" r="3.4" fill="#fff"/><circle cx="68" cy="40" r="3.4" fill="#fff"/>
+    <circle cx="52" cy="40" r="1.7" fill="#2b1a0e"/><circle cx="68" cy="40" r="1.7" fill="#2b1a0e"/>
+    <path d="M54 48 q6 5 12 0" stroke="#2b1a0e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    <path d="M56 34 C 48 22 44 18 40 16" stroke="#5a4535" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M64 34 C 72 22 76 18 80 16" stroke="#5a4535" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="16" r="3" fill="#5a4535"/><circle cx="80" cy="16" r="3" fill="#5a4535"/>
+  </g>
+</svg>`;
+
+/* ---------- chapter cover art ---------- */
+ART.coverPlants = () => `
+<svg viewBox="0 0 600 300" role="img" aria-label="A sunny garden with a seedling, a small plant and a watering can">
+  <defs>
+    <linearGradient id="cpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff4ff"/><stop offset="1" stop-color="#eafbf0"/></linearGradient>
+    <linearGradient id="cpHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe0b0"/><stop offset="1" stop-color="#6fc98b"/></linearGradient>
+  </defs>
+  <rect width="600" height="300" fill="url(#cpSky)"/>
+  <circle cx="86" cy="64" r="38" fill="#ffd24a"/>
+  <g stroke="#ffd24a" stroke-width="5" stroke-linecap="round" opacity=".75">
+    <path d="M86 12v-8"/><path d="M86 124v6"/><path d="M34 64H26"/><path d="M146 64h6"/>
+  </g>
+  <ellipse cx="180" cy="150" rx="90" ry="34" fill="#fff" opacity=".65"/>
+  <ellipse cx="470" cy="120" rx="70" ry="26" fill="#fff" opacity=".5"/>
+  <path d="M0 214 q120 -54 250 -18 q140 40 350 -6 v110 H0Z" fill="url(#cpHill)"/>
+  <path d="M0 246 q150 -30 300 2 q150 30 300 -6 v58 H0Z" fill="#57b979" opacity=".55"/>
+  <g transform="translate(120,150)">
+    <path d="M40 128 C 38 96 40 70 40 44" stroke="#3fa369" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M40 60 C 14 56 0 40 2 26 C 24 26 38 42 40 60Z" fill="#7dd694"/>
+    <path d="M40 84 C 66 80 82 64 80 50 C 58 50 42 66 40 84Z" fill="#63c47f"/>
+    <circle cx="40" cy="34" r="16" fill="#ff9ec4"/><circle cx="40" cy="34" r="8" fill="#ffd24a"/>
+  </g>
+  <g transform="translate(300,168)">
+    <path d="M46 118 C 44 88 46 66 46 46" stroke="#3fa369" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M46 66 C 16 62 0 44 2 28 C 28 28 44 46 46 66Z" fill="#8fdd9f"/>
+    <path d="M46 50 C 74 44 90 28 88 12 C 62 14 46 30 46 50Z" fill="#6fce89"/>
+    <g transform="translate(46,30)">
+      <g fill="#ffb3d6"><ellipse cx="0" cy="-16" rx="9" ry="12"/><ellipse cx="0" cy="16" rx="9" ry="12"/><ellipse cx="-16" cy="0" rx="12" ry="9"/><ellipse cx="16" cy="0" rx="12" ry="9"/></g>
+      <circle r="8" fill="#ffd24a"/>
+    </g>
+  </g>
+  <g transform="translate(470,196)">
+    <path d="M40 108 C 38 84 40 64 40 44" stroke="#3fa369" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M40 58 C 16 52 4 36 8 22 C 30 26 42 40 40 58Z" fill="#7dd694"/>
+    <path d="M40 74 C 64 68 76 52 72 38 C 50 42 38 56 40 74Z" fill="#63c47f"/>
+    <path d="M0 0" />
+  </g>
+  <g transform="translate(202,66)">
+    <path d="M6 26 h54 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 H6 a8 8 0 0 1 -8 -8 V34 a8 8 0 0 1 8 -8Z" fill="#5cc3f0"/>
+    <path d="M4 32 L-24 10" stroke="#5cc3f0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M-28 8 l-12 -7 5 18Z" fill="#7fd4f5"/>
+    <path d="M68 34 c 15 0 15 26 0 26" stroke="#5cc3f0" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <rect x="12" y="19" width="42" height="8" rx="4" fill="#8fdcf7"/>
+    <g fill="#8fdcf7"><circle cx="34" cy="78" r="4.5"/><circle cx="47" cy="84" r="3"/><circle cx="22" cy="84" r="3"/></g>
+  </g>
+  <g fill="#57b979" opacity=".8">
+    <path d="M60 236 c-2 -14 4 -22 12 -26 -1 12 -5 20 -12 26Z"/>
+    <path d="M540 232 c-2 -14 4 -22 12 -26 -1 12 -5 20 -12 26Z"/>
+  </g>
+</svg>`;
+
+ART.coverInsects = () => `
+<svg viewBox="0 0 600 300" role="img" aria-label="A butterfly and a bee flying above flowers">
+  <defs>
+    <linearGradient id="ciSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0f7"/><stop offset="1" stop-color="#f1ecff"/></linearGradient>
+  </defs>
+  <rect width="600" height="300" fill="url(#ciSky)"/>
+  <g fill="#fff" opacity=".7">
+    <ellipse cx="120" cy="60" rx="54" ry="20"/><ellipse cx="170" cy="54" rx="34" ry="16"/>
+    <ellipse cx="460" cy="44" rx="48" ry="18"/>
+  </g>
+  <g transform="translate(230,40) scale(1.5)">
+    <path d="M60 56 C 40 24 12 18 8 40 C 6 60 34 68 60 62Z" fill="#ff8fc4"/>
+    <path d="M60 56 C 80 24 108 18 112 40 C 114 60 86 68 60 62Z" fill="#ff8fc4"/>
+    <path d="M60 64 C 40 76 20 94 30 104 C 40 112 56 86 60 72Z" fill="#ffb3d6"/>
+    <path d="M60 64 C 80 76 100 94 90 104 C 80 112 64 86 60 72Z" fill="#ffb3d6"/>
+    <circle cx="88" cy="44" r="7" fill="#fff" opacity=".8"/><circle cx="32" cy="44" r="7" fill="#fff" opacity=".8"/>
+    <ellipse cx="60" cy="58" rx="6" ry="24" fill="#5a4535"/>
+    <path d="M56 34 C 48 20 42 14 36 12" stroke="#5a4535" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <path d="M64 34 C 72 20 78 14 84 12" stroke="#5a4535" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+    <circle cx="36" cy="12" r="3.4" fill="#5a4535"/><circle cx="84" cy="12" r="3.4" fill="#5a4535"/>
+  </g>
+  <g transform="translate(400,120) scale(1.1)">
+    <ellipse cx="54" cy="62" rx="30" ry="22" fill="#ffcf3f"/>
+    <path d="M40 44 q4 36 2 36 M54 40 q4 44 2 44 M68 44 q4 34 0 34" stroke="#2b2118" stroke-width="6" fill="none" opacity=".85"/>
+    <ellipse cx="34" cy="42" rx="17" ry="13" transform="rotate(-25 34 42)" fill="#eef7ff" opacity=".9" stroke="#bcd6e6" stroke-width="2"/>
+    <circle cx="26" cy="62" r="13" fill="#2b2118"/>
+    <circle cx="21" cy="58" r="3.4" fill="#fff"/><path d="M18 68 q7 5 13 1" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <path d="M84 56 l12 -8 M84 64 l14 2" stroke="#2b2118" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#8b6cf0" opacity=".25"><circle cx="380" cy="94" r="6"/><circle cx="440" cy="70" r="4"/><circle cx="412" cy="150" r="5"/></g>
+  <path d="M0 250 q150 -26 300 0 q150 26 300 0 v50 H0Z" fill="#b9a8f2" opacity=".55"/>
+  <g transform="translate(70,206)">
+    <path d="M40 88 C 38 62 40 44 40 30" stroke="#5aa86e" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M40 50 C 18 44 8 30 12 18 C 32 22 42 36 40 50Z" fill="#8fdd9f"/>
+    <g transform="translate(40,20)">
+      <g fill="#ffb3d6"><ellipse cx="0" cy="-14" rx="9" ry="12"/><ellipse cx="0" cy="14" rx="9" ry="12"/><ellipse cx="-14" cy="0" rx="12" ry="9"/><ellipse cx="14" cy="0" rx="12" ry="9"/></g>
+      <circle r="7" fill="#ffd24a"/>
+    </g>
+  </g>
+  <g transform="translate(500,196)">
+    <path d="M40 96 C 38 70 40 50 40 34" stroke="#5aa86e" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M40 54 C 62 48 72 34 68 22 C 48 26 38 40 40 54Z" fill="#8fdd9f"/>
+    <g transform="translate(40,24)">
+      <g fill="#cfe0ff"><ellipse cx="0" cy="-14" rx="9" ry="12"/><ellipse cx="0" cy="14" rx="9" ry="12"/><ellipse cx="-14" cy="0" rx="12" ry="9"/><ellipse cx="14" cy="0" rx="12" ry="9"/></g>
+      <circle r="7" fill="#ffd24a"/>
+    </g>
+  </g>
+</svg>`;
+
+/* small butterfly for celebration / results */
+ART.butterflyBig = ART.butterfly;
+/* ============================================================
+   QUESTION BANKS — 10 per chapter, all six activity types
+   type: mcq | tf | label | sort | order | match | identify
+   ============================================================ */
+
+const BANK = {
+  plants: {
+    key: 'plants',
+    title: 'How Do Plants Grow?',
+    chapters: 'Chapter 1',
+    color: 'green',
+    questions: [
+      {
+        id: 'p1', type: 'mcq',
+        prompt: 'Which part of a plant takes in water from the soil?',
+        note: 'Think about the part that grows underground.',
+        options: [
+          { id: 'a', label: 'Roots' },
+          { id: 'b', label: 'Stem' },
+          { id: 'c', label: 'Leaves' },
+          { id: 'd', label: 'Flower' }
+        ],
+        answer: 'a',
+        right: 'Roots',
+        why: 'Roots grow down into the soil. They soak up water and minerals and hold the plant firmly in the ground.'
+      },
+      {
+        id: 'p2', type: 'label',
+        prompt: 'Drag each label to the correct part of the plant.',
+        note: 'Tap a label, then tap a box — or drag it across.',
+        art: 'plantDiagram',
+        zones: [
+          { id: 'flower', x: 50, y: 13, n: 1 },
+          { id: 'leaves', x: 79, y: 47, n: 2 },
+          { id: 'stem', x: 50, y: 67, n: 3 },
+          { id: 'roots', x: 50, y: 89, n: 4 }
+        ],
+        chips: [
+          { id: 'roots', label: 'Roots' },
+          { id: 'stem', label: 'Stem' },
+          { id: 'leaves', label: 'Leaves' },
+          { id: 'flower', label: 'Flower' }
+        ],
+        answer: { flower: 'flower', leaves: 'leaves', stem: 'stem', roots: 'roots' },
+        right: 'Flower (1), Leaves (2), Stem (3), Roots (4)',
+        why: 'The flower makes seeds, the leaves make food, the stem carries water upwards, and the roots drink water from the soil.'
+      },
+      {
+        id: 'p3', type: 'tf',
+        prompt: 'Plants make their own food using sunlight, water and air.',
+        statement: true,
+        answer: true,
+        right: 'True',
+        why: 'True! Green leaves use sunlight, water and air to make food for the plant. This is called photosynthesis.'
+      },
+      {
+        id: 'p4', type: 'order',
+        prompt: 'Put the stages of a seed sprouting in the correct order.',
+        note: 'Start with the dry seed.',
+        items: [
+          { id: 'seed', label: 'Seed', icon: 'seed' },
+          { id: 'root', label: 'Root grows down', icon: 'rootGrow' },
+          { id: 'shoot', label: 'Shoot grows up', icon: 'shootGrow' },
+          { id: 'leaves', label: 'First leaves open', icon: 'seedling' }
+        ],
+        answer: ['seed', 'root', 'shoot', 'leaves'],
+        right: 'Seed → Root grows down → Shoot grows up → First leaves open',
+        why: 'A seed takes in water and swells up. First the root pushes down, then the shoot grows up, and at last the green leaves open to catch sunlight.'
+      },
+      {
+        id: 'p5', type: 'mcq',
+        prompt: 'What is the job of the stem?',
+        note: 'Pick the best answer.',
+        options: [
+          { id: 'a', label: 'It makes seeds for new plants' },
+          { id: 'b', label: 'It carries water up to the leaves and holds the plant up' },
+          { id: 'c', label: 'It takes in water from the soil' },
+          { id: 'd', label: 'It catches insects for food' }
+        ],
+        answer: 'b',
+        right: 'It carries water up to the leaves and holds the plant up',
+        why: 'The stem is like a straw and a backbone: water travels up through it, and it keeps the leaves and flower standing tall.'
+      },
+      {
+        id: 'p6', type: 'identify',
+        prompt: 'Click the part where the plant makes its food.',
+        note: 'Look at the green parts of the plant.',
+        art: 'plantDiagram',
+        spots: [
+          { id: 'flower', x: 50, y: 30, label: 'The flower' },
+          { id: 'leaf', x: 76, y: 50, label: 'The leaves' },
+          { id: 'stem', x: 50, y: 62, label: 'The stem' },
+          { id: 'root', x: 50, y: 88, label: 'The roots' }
+        ],
+        answer: 'leaf',
+        right: 'The leaves',
+        why: 'Leaves are full of green stuff called chlorophyll. They use sunlight, water and air to make the plant’s food.'
+      },
+      {
+        id: 'p7', type: 'sort',
+        prompt: 'Sort the cards: what does a plant need to grow?',
+        note: 'Drop each card into the correct box.',
+        bins: [
+          { id: 'need', title: 'Plants need this', cls: 'green' },
+          { id: 'not', title: 'Plants do NOT need this', cls: 'purple' }
+        ],
+        items: [
+          { id: 'water', label: 'Water', icon: 'water', bin: 'need' },
+          { id: 'sun', label: 'Sunlight', icon: 'sun', bin: 'need' },
+          { id: 'air', label: 'Air', icon: 'air', bin: 'need' },
+          { id: 'soil', label: 'Soil', icon: 'soil', bin: 'need' },
+          { id: 'tv', label: 'A television', icon: 'tv', bin: 'not' },
+          { id: 'toy', label: 'A toy car', icon: 'toy', bin: 'not' }
+        ],
+        right: 'Needs: water, sunlight, air, soil. Not needed: a television, a toy car.',
+        why: 'Plants need water, sunlight, air and soil. Toys and televisions cannot help a plant grow!'
+      },
+      {
+        id: 'p8', type: 'match',
+        prompt: 'Match each plant part with its job.',
+        note: 'Tap a part on the left, then tap its job on the right.',
+        left: [
+          { id: 'roots', label: 'Roots', icon: 'rootIcon' },
+          { id: 'stem', label: 'Stem', icon: 'stemIcon' },
+          { id: 'leaves', label: 'Leaves', icon: 'leafIcon' },
+          { id: 'flower', label: 'Flower', icon: 'flowerIcon' }
+        ],
+        right: [
+          { id: 'r1', label: 'Holds the plant in the soil and takes in water' },
+          { id: 'r2', label: 'Carries water up to the leaves' },
+          { id: 'r3', label: 'Makes food using sunlight' },
+          { id: 'r4', label: 'Makes seeds so new plants can grow' }
+        ],
+        answer: { roots: 'r1', stem: 'r2', leaves: 'r3', flower: 'r4' },
+        rightText: 'Roots → holds the plant and takes in water · Stem → carries water up · Leaves → make food · Flower → makes seeds',
+        why: 'Each part has its own job. Together they keep the plant healthy and help it make new plants.'
+      },
+      {
+        id: 'p9', type: 'mcq',
+        prompt: 'This plant was kept in a dark cupboard. It looks pale and droopy. What is it missing?',
+        note: 'Look at the picture carefully.',
+        art: 'plantDark',
+        artTall: true,
+        options: [
+          { id: 'a', label: 'Sunlight' },
+          { id: 'b', label: 'More soil' },
+          { id: 'c', label: 'Bigger leaves' },
+          { id: 'd', label: 'A new pot' }
+        ],
+        answer: 'a',
+        right: 'Sunlight',
+        why: 'Without sunlight a plant cannot make food. Its leaves turn pale and it droops. Plants kept in the light stay green and strong.'
+      },
+      {
+        id: 'p10', type: 'tf',
+        prompt: 'A seed can start to grow with just water and warmth — it does not need soil to sprout.',
+        statement: true,
+        answer: true,
+        right: 'True',
+        why: 'True! A seed carries a little food of its own. Water and warmth wake it up, so it can sprout on wet cotton too. Later the young plant needs soil, sunlight and air to grow big.'
+      }
+    ]
+  },
+
+  insects: {
+    key: 'insects',
+    title: 'How Do Insects Grow?',
+    chapters: 'Chapter 2',
+    color: 'purple',
+    questions: [
+      {
+        id: 'i1', type: 'mcq',
+        prompt: 'How many legs does an insect have?',
+        note: 'Count the legs on an ant or a butterfly.',
+        options: [
+          { id: 'a', label: 'Four legs' },
+          { id: 'b', label: 'Six legs' },
+          { id: 'c', label: 'Eight legs' },
+          { id: 'd', label: 'Ten legs' }
+        ],
+        answer: 'b',
+        right: 'Six legs',
+        why: 'Every insect has six legs and three body parts. Spiders have eight legs, so a spider is not an insect.'
+      },
+      {
+        id: 'i2', type: 'label',
+        prompt: 'Drag each label onto the correct part of the ant.',
+        note: 'Tap a label, then tap a box — or drag it across.',
+        art: 'antDiagram',
+        zones: [
+          { id: 'antennae', x: 21, y: 31, n: 1 },
+          { id: 'thorax', x: 50, y: 44, n: 2 },
+          { id: 'abdomen', x: 75, y: 42, n: 3 },
+          { id: 'head', x: 31, y: 71, n: 4 }
+        ],
+        chips: [
+          { id: 'head', label: 'Head' },
+          { id: 'antennae', label: 'Antennae' },
+          { id: 'thorax', label: 'Thorax' },
+          { id: 'abdomen', label: 'Abdomen' }
+        ],
+        answer: { antennae: 'antennae', thorax: 'thorax', abdomen: 'abdomen', head: 'head' },
+        right: 'Antennae (1), Thorax (2), Abdomen (3), Head (4)',
+        why: 'An insect has three body parts: head, thorax and abdomen. The six legs and the wings join onto the thorax, and the antennae are on the head.'
+      },
+      {
+        id: 'i3', type: 'order',
+        prompt: 'Put the butterfly’s life cycle in the correct order.',
+        note: 'Start with the egg. This is complete metamorphosis.',
+        items: [
+          { id: 'egg', label: 'Egg', icon: 'egg' },
+          { id: 'larva', label: 'Larva (caterpillar)', icon: 'caterpillar' },
+          { id: 'pupa', label: 'Pupa (chrysalis)', icon: 'chrysalis' },
+          { id: 'adult', label: 'Adult butterfly', icon: 'butterfly' }
+        ],
+        answer: ['egg', 'larva', 'pupa', 'adult'],
+        right: 'Egg → Larva (caterpillar) → Pupa (chrysalis) → Adult butterfly',
+        why: 'A butterfly changes completely: egg, then caterpillar, then chrysalis, then adult. The pupa is the resting stage where the big change happens.'
+      },
+      {
+        id: 'i4', type: 'tf',
+        prompt: 'All insects can fly.',
+        statement: false,
+        answer: false,
+        right: 'False',
+        why: 'False! Ants and some other insects walk instead of flying. But every insect does have six legs and three body parts.'
+      },
+      {
+        id: 'i5', type: 'match',
+        prompt: 'Match each insect with the name of its young stage.',
+        note: 'Tap an insect on the left, then its young on the right.',
+        left: [
+          { id: 'butterfly', label: 'Butterfly', icon: 'butterfly' },
+          { id: 'ladybug', label: 'Ladybug', icon: 'ladybug' },
+          { id: 'grasshopper', label: 'Grasshopper', icon: 'hoppers' }
+        ],
+        right: [
+          { id: 'y1', label: 'Caterpillar' },
+          { id: 'y2', label: 'Larva (a small grub)' },
+          { id: 'y3', label: 'Nymph (looks like a tiny adult)' }
+        ],
+        answer: { butterfly: 'y1', ladybug: 'y2', grasshopper: 'y3' },
+        rightText: 'Butterfly → caterpillar · Ladybug → larva (grub) · Grasshopper → nymph',
+        why: 'A butterfly and a ladybug have complete metamorphosis, so their young look completely different. A grasshopper nymph already looks like a small adult.'
+      },
+      {
+        id: 'i6', type: 'order',
+        prompt: 'Put the grasshopper’s life cycle in the correct order.',
+        note: 'This is incomplete metamorphosis — only three stages.',
+        items: [
+          { id: 'egg', label: 'Egg', icon: 'hopperEggs' },
+          { id: 'nymph', label: 'Nymph', icon: 'hoppers' },
+          { id: 'adult', label: 'Adult grasshopper', icon: 'hoppers3' }
+        ],
+        answer: ['egg', 'nymph', 'adult'],
+        right: 'Egg → Nymph → Adult',
+        why: 'A grasshopper has no pupa stage. The nymph that hatches already looks like a small grasshopper — it just grows bigger and grows wings.'
+      },
+      {
+        id: 'i7', type: 'mcq',
+        prompt: 'In complete metamorphosis, what comes out of the egg?',
+        note: 'Think about a butterfly.',
+        options: [
+          { id: 'a', label: 'An adult insect' },
+          { id: 'b', label: 'A pupa' },
+          { id: 'c', label: 'A larva' },
+          { id: 'd', label: 'A nymph' }
+        ],
+        answer: 'c',
+        right: 'A larva',
+        why: 'A larva (like a caterpillar) hatches from the egg. It eats and grows, then becomes a pupa, and at last an adult.'
+      },
+      {
+        id: 'i8', type: 'sort',
+        prompt: 'Sort the insects by the kind of change they go through.',
+        bins: [
+          { id: 'complete', title: 'Complete metamorphosis (4 stages)', cls: 'green' },
+          { id: 'incomplete', title: 'Incomplete metamorphosis (3 stages)', cls: 'purple' }
+        ],
+        items: [
+          { id: 'butterfly', label: 'Butterfly', icon: 'butterfly', bin: 'complete' },
+          { id: 'bee', label: 'Bee', icon: 'bee', bin: 'complete' },
+          { id: 'ladybug', label: 'Ladybug', icon: 'ladybug', bin: 'complete' },
+          { id: 'ant', label: 'Ant', icon: 'antIcon', bin: 'complete' },
+          { id: 'grasshopper', label: 'Grasshopper', icon: 'hoppers', bin: 'incomplete' },
+          { id: 'dragonfly', label: 'Dragonfly', icon: 'dragonfly', bin: 'incomplete' }
+        ],
+        right: 'Complete: butterfly, bee, ladybug, ant. Incomplete: grasshopper, dragonfly.',
+        why: 'Complete metamorphosis has four stages: egg, larva, pupa, adult. Incomplete metamorphosis has only three: egg, nymph, adult — there is no pupa.'
+      },
+      {
+        id: 'i9', type: 'identify',
+        prompt: 'Click the animal that is an insect.',
+        note: 'Insects have six legs and three body parts.',
+        art: 'creatureRow',
+        wide: true,
+        spots: [
+          { id: 'butterfly', x: 17, y: 50, label: 'The butterfly' },
+          { id: 'spider', x: 50, y: 50, label: 'The spider' },
+          { id: 'snail', x: 83, y: 50, label: 'The snail' }
+        ],
+        answer: 'butterfly',
+        right: 'The butterfly',
+        why: 'A butterfly has six legs and three body parts, so it is an insect. A spider has eight legs and a snail has a soft body with a shell — neither is an insect.'
+      },
+      {
+        id: 'i10', type: 'tf',
+        prompt: 'A caterpillar and a butterfly are the same insect at different stages of its life.',
+        statement: true,
+        answer: true,
+        right: 'True',
+        why: 'True! The caterpillar is the larva stage. Inside the pupa its body changes completely and it comes out as an adult butterfly.'
+      }
+    ]
+  }
+};
+/* ============================================================
+   ENGINE part A — state, pointer drag, renderers
+   ============================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const shuffle = (arr) => {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+const sameArr = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+const PRAISE = ['Excellent!', 'Great Job!', 'Perfect!', 'Fantastic!', 'Superb!', 'Well done!', 'Brilliant!'];
+const PRAISE_TRY = ['Try Again!', 'Almost there!', 'Not quite — look again!', 'Good try!'];
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+const APP = {
+  chapter: null,
+  deck: [],
+  idx: 0,
+  score: 0,
+  log: [],        // {q, correct, yourText}
+  s: null,        // current answer state
+  touched: 0,
+  done: { plants: null, insects: null }
+};
+
+/* ---------- persistence ---------- */
+const STORE_KEY = 'scienceAdventureG4';
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const o = JSON.parse(raw);
+      if (o && typeof o === 'object') {
+        APP.done.plants = o.plants && typeof o.plants.score === 'number' ? o.plants : null;
+        APP.done.insects = o.insects && typeof o.insects.score === 'number' ? o.insects : null;
+      }
+    }
+  } catch (e) { /* private mode — scores just won't persist */ }
+}
+function saveStore() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(APP.done)); } catch (e) {}
+}
+
+/* ---------- screens ---------- */
+function showScreen(name) {
+  ['Home', 'Quiz', 'Results'].forEach((n) => {
+    const el = document.getElementById('screen' + n);
+    if (el) el.hidden = (n !== name);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- prepare (shuffle internals once per run) ---------- */
+function prepare(q) {
+  const o = JSON.parse(JSON.stringify(q));
+  if (o.type === 'mcq') o.options = shuffle(o.options);
+  if (o.type === 'match') o.right = shuffle(o.right);
+  if (o.type === 'label') o.chips = shuffle(o.chips);
+  if (o.type === 'sort') o.items = shuffle(o.items);
+  if (o.type === 'order') {
+    let s = shuffle(o.items);
+    let guard = 0;
+    while (sameArr(s.map((x) => x.id), o.answer) && guard++ < 20) s = shuffle(o.items);
+    o.items = s;
+  }
+  return o;
+}
+
+/* ---------- per-question state ---------- */
+function initState(q) {
+  const s = { checked: false, correct: false, res: {} };
+  if (q.type === 'mcq' || q.type === 'tf' || q.type === 'identify') s.sel = null;
+  if (q.type === 'label') { s.map = {}; s.pool = q.chips.map((c) => c.id); s.selChip = null; }
+  if (q.type === 'sort') { s.map = {}; s.pool = q.items.map((i) => i.id); s.selChip = null; }
+  if (q.type === 'order') { s.order = q.items.map((i) => i.id); s.selOrd = null; }
+  if (q.type === 'match') { s.map = {}; s.selL = null; }
+  return s;
+}
+
+/* ============================================================
+   POINTER DRAG ENGINE  (mouse + touch + pen)
+   ============================================================ */
+let DRAG = null;
+let SUPPRESS_CLICK = 0;
+
+/* Every tap arrives as a click, so `click` is the single source of truth for
+   selecting/placing. Pointer events only decide drag vs tap. */
+function onPointerDown(e) {
+  const el = e.target.closest('[data-drag]');
+  if (!el) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (!APP.s || APP.s.checked) return;
+
+  DRAG = {
+    el,
+    payload: el.dataset.drag,
+    x0: e.clientX,
+    y0: e.clientY,
+    x: e.clientX,
+    y: e.clientY,
+    moved: false,
+    clone: null,
+    pointerId: e.pointerId
+  };
+  document.addEventListener('pointermove', onPointerMove, { passive: false });
+  document.addEventListener('pointerup', onPointerUp);
+  document.addEventListener('pointercancel', onPointerUp);
+}
+
+function onPointerMove(e) {
+  if (!DRAG) return;
+  DRAG.x = e.clientX;
+  DRAG.y = e.clientY;
+  const dx = e.clientX - DRAG.x0;
+  const dy = e.clientY - DRAG.y0;
+  if (!DRAG.moved && Math.hypot(dx, dy) > 7) {
+    DRAG.moved = true;
+    startGhost();
+  }
+  if (DRAG.moved) {
+    e.preventDefault();
+    if (DRAG.clone) {
+      DRAG.clone.style.left = e.clientX + 'px';
+      DRAG.clone.style.top = e.clientY + 'px';
+    }
+    highlightUnder(e.clientX, e.clientY);
+  }
+}
+
+function startGhost() {
+  const el = DRAG.el;
+  const rect = el.getBoundingClientRect();
+  const g = el.cloneNode(true);
+  g.classList.add('ghost-clone');
+  g.classList.remove('sel', 'placed', 'linked');
+  g.style.width = rect.width + 'px';
+  g.style.left = DRAG.x0 + 'px';
+  g.style.top = DRAG.y0 + 'px';
+  document.body.appendChild(g);
+  DRAG.clone = g;
+  el.classList.add('dragging');
+  document.body.classList.add('is-dragging');
+}
+
+function onPointerUp(e) {
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerup', onPointerUp);
+  document.removeEventListener('pointercancel', onPointerUp);
+  if (!DRAG) return;
+  const d = DRAG;
+  DRAG = null;
+  if (d.clone) d.clone.remove();
+  d.el.classList.remove('dragging');
+  clearHot();
+  document.body.classList.remove('is-dragging');
+
+  if (d.moved) {
+    const under = document.elementFromPoint(e.clientX, e.clientY);
+    const dropEl = under ? under.closest('[data-drop]') : null;
+    if (dropEl) handleDrop(d.payload, dropEl);
+  } else {
+    handleTap(d.el);          // touch / mouse tap handled immediately
+  }
+  SUPPRESS_CLICK = Date.now(); // the synthetic click that follows must not re-fire
+}
+
+function highlightUnder(x, y) {
+  clearHot();
+  const under = document.elementFromPoint(x, y);
+  const dropEl = under ? under.closest('[data-drop]') : null;
+  if (dropEl) dropEl.classList.add('hot');
+}
+function clearHot() {
+  $$('.hot').forEach((n) => n.classList.remove('hot'));
+}
+
+/* ---------- drop routing ---------- */
+function handleDrop(payload, dropEl) {
+  const q = APP.deck[APP.idx];
+  const s = APP.s;
+  const [pKind, pId] = payload.split(':');
+  const [dKind, dId] = dropEl.dataset.drop.split(':');
+
+  if (q.type === 'label' && pKind === 'chip' && dKind === 'zone') {
+    placeLabel(dId, pId);
+  } else if (q.type === 'sort' && pKind === 'chip' && dKind === 'bin') {
+    placeSort(pId, dId);
+  } else if (q.type === 'order' && pKind === 'ord' && dKind === 'ord') {
+    moveOrderBefore(pId, dId);
+  } else if (q.type === 'match' && pKind === 'L' && dKind === 'R') {
+    linkMatch(pId, dId);
+  } else if (pKind === 'chip' && dKind === 'none') {
+    returnChipToPool(pId);
+  }
+  refreshDynamic();
+}
+
+/* ---------- label ---------- */
+function placeLabel(zoneId, chipId) {
+  const s = APP.s;
+  const prev = s.map[zoneId];
+  if (prev === chipId) return;
+  // if this chip is already in another zone, free that zone
+  Object.keys(s.map).forEach((z) => { if (s.map[z] === chipId) delete s.map[z]; });
+  if (prev) {
+    // previous chip goes back to pool
+    if (!s.pool.includes(prev)) s.pool.push(prev);
+  }
+  s.map[zoneId] = chipId;
+  s.pool = s.pool.filter((c) => c !== chipId);
+  s.selChip = null;
+}
+
+/* ---------- sort ---------- */
+function placeSort(itemId, binId) {
+  const s = APP.s;
+  s.map[itemId] = binId;
+  s.pool = s.pool.filter((c) => c !== itemId);
+  s.selChip = null;
+}
+
+function returnChipToPool(chipId) {
+  const s = APP.s;
+  Object.keys(s.map).forEach((k) => { if (s.map[k] === chipId) delete s.map[k]; });
+  if (!s.pool.includes(chipId)) s.pool.push(chipId);
+  s.selChip = null;
+}
+
+/* ---------- match ---------- */
+function linkMatch(leftId, rightId) {
+  const s = APP.s;
+  Object.keys(s.map).forEach((k) => { if (s.map[k] === rightId && k !== leftId) delete s.map[k]; });
+  s.map[leftId] = rightId;
+  s.selL = null;
+}
+
+/* ---------- order ---------- */
+function moveOrderBefore(moveId, targetId) {
+  const s = APP.s;
+  if (moveId === targetId) return;
+  const arr = s.order.slice();
+  const from = arr.indexOf(moveId);
+  if (from < 0) return;
+  arr.splice(from, 1);
+  const to = arr.indexOf(targetId);
+  arr.splice(to < 0 ? arr.length : to, 0, moveId);
+  s.order = arr;
+  s.selOrd = null;
+}
+function swapOrder(aId, bId) {
+  const s = APP.s;
+  const i = s.order.indexOf(aId);
+  const j = s.order.indexOf(bId);
+  if (i < 0 || j < 0) return;
+  s.order[i] = bId;
+  s.order[j] = aId;
+  s.selOrd = null;
+}
+
+/* ---------- tap (select / place / link) ---------- */
+function handleTap(el) {
+  const q = APP.deck[APP.idx];
+  const s = APP.s;
+  if (!s || s.checked) return;
+  const drag = el.dataset.drag || '';
+
+  if (q.type === 'label') {
+    if (drag.startsWith('chip:')) {
+      const id = drag.slice(5);
+      s.selChip = (s.selChip === id) ? null : id;
+      refreshDynamic();
+    } else if (drag.startsWith('zone:')) {
+      const zoneId = drag.slice(5);
+      if (s.selChip) { placeLabel(zoneId, s.selChip); refreshDynamic(); }
+      else if (s.map[zoneId]) { returnLabel(zoneId); refreshDynamic(); }
+      else flashHint('Tap a label first, then tap this box.');
+    }
+  } else if (q.type === 'sort') {
+    if (drag.startsWith('chip:')) {
+      const id = drag.slice(5);
+      const home = s.map[id];
+      if (home && s.selChip && s.selChip !== id) {
+        // a card is in hand and the child tapped a card sitting in a box:
+        // read that as "put it in this box", never as lifting the other card out
+        placeSort(s.selChip, home);
+      } else if (home) {
+        delete s.map[id];
+        if (!s.pool.includes(id)) s.pool.push(id);
+        s.selChip = id;
+      } else {
+        s.selChip = (s.selChip === id) ? null : id;
+      }
+      refreshDynamic();
+    } else if (drag.startsWith('bin:')) {
+      const binId = drag.slice(4);
+      if (s.selChip) { placeSort(s.selChip, binId); refreshDynamic(); }
+      else flashHint('Tap a card in the tray first, then tap a box.');
+    }
+  } else if (q.type === 'order') {
+    if (drag.startsWith('ord:')) {
+      const id = drag.slice(4);
+      if (!s.selOrd) { s.selOrd = id; refreshDynamic(); }
+      else if (s.selOrd === id) { s.selOrd = null; refreshDynamic(); }
+      else { swapOrder(s.selOrd, id); refreshDynamic(); }
+    }
+  } else if (q.type === 'match') {
+    if (drag.startsWith('L:')) {
+      const id = drag.slice(2);
+      s.selL = (s.selL === id) ? null : id;
+      refreshDynamic();
+    } else if (drag.startsWith('R:')) {
+      const rid = drag.slice(2);
+      if (!s.selL) { flashHint('Tap a plant or insect on the left first.'); return; }
+      Object.keys(s.map).forEach((k) => { if (s.map[k] === rid && k !== s.selL) delete s.map[k]; });
+      s.map[s.selL] = rid;
+      s.selL = null;
+      refreshDynamic();
+    }
+  } else if (q.type === 'mcq') {
+    if (drag.startsWith('opt:')) { s.sel = drag.slice(4); refreshDynamic(); }
+  } else if (q.type === 'tf') {
+    if (drag === 'tf:true' || drag === 'tf:false') { s.sel = (drag === 'tf:true'); refreshDynamic(); }
+  } else if (q.type === 'identify') {
+    if (drag.startsWith('spot:')) { s.sel = drag.slice(5); refreshDynamic(); }
+  }
+}
+
+function returnLabel(zoneId) {
+  const s = APP.s;
+  const chip = s.map[zoneId];
+  if (!chip) return;
+  delete s.map[zoneId];
+  if (!s.pool.includes(chip)) s.pool.push(chip);
+}
+
+/* ---------- small hint toast ---------- */
+let hintTimer = null;
+function flashHint(msg) {
+  let t = document.getElementById('hintToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'hintToast';
+    t.setAttribute('role', 'status');
+    t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17394f;color:#fff;' +
+      'font-weight:800;font-size:.92rem;padding:.7em 1.1em;border-radius:999px;z-index:9998;box-shadow:0 12px 26px rgba(23,57,79,.3);' +
+      'max-width:92vw;text-align:center;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.transition = 'none';
+  t.style.opacity = '1';
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; }, 2200);
+}
+
+/* ============================================================
+   RENDERERS
+   ============================================================ */
+const TYPE_LABEL = {
+  mcq: 'Multiple choice', tf: 'True or False', label: 'Label the diagram',
+  sort: 'Sort it out', order: 'Put in order', match: 'Match them', identify: 'Find the part'
+};
+
+function badgeClass(q) {
+  if (q.type === 'label' || q.type === 'sort') return 'g';
+  if (q.type === 'match' || q.type === 'order') return 'p';
+  if (q.type === 'identify') return 'b';
+  return '';
+}
+
+const ART_RATIO = {
+  plantDiagram: '600 / 480',
+  antDiagram: '600 / 480',
+  plantDark: '600 / 420',
+  creatureRow: '600 / 260'
+};
+
+function renderQuestion() {
+  const q = APP.deck[APP.idx];
+  const s = APP.s;
+  const card = $('#qCard');
+
+  let body = '';
+  if (q.type === 'mcq') body = renderMCQ(q, s);
+  else if (q.type === 'tf') body = renderTF(q, s);
+  else if (q.type === 'label') body = renderLabel(q, s);
+  else if (q.type === 'sort') body = renderSort(q, s);
+  else if (q.type === 'order') body = renderOrder(q, s);
+  else if (q.type === 'match') body = renderMatch(q, s);
+  else if (q.type === 'identify') body = renderIdentify(q, s);
+
+  card.innerHTML = `
+    <div class="q-head">
+      <span class="q-badge ${badgeClass(q)}">${TYPE_LABEL[q.type]}</span>
+      <h2 class="q-prompt">${q.prompt}</h2>
+      ${q.note ? `<p class="q-note">${q.note}</p>` : ''}
+    </div>
+    <div id="qBody">${body}</div>
+    <div id="qFeedback" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn ghost sm" id="btnRestartQ" type="button">↺ Clear</button>
+      <span class="spacer"></span>
+      <button class="btn ${APP.chapter === 'insects' ? 'purple' : ''}" id="btnCheck" type="button">Check answer</button>
+      <button class="btn blue" id="btnNext" type="button" hidden>Next →</button>
+    </div>`;
+
+  $('#btnCheck').addEventListener('click', checkAnswer);
+  $('#btnNext').addEventListener('click', nextQuestion);
+  $('#btnRestartQ').addEventListener('click', () => {
+    if (APP.s.checked) return;
+    APP.s = initState(q);
+    renderQuestion();
+  });
+
+  if (s.checked) {
+    const fb = $('#qFeedback');
+    if (fb) fb.innerHTML = feedbackHTML(q, s);
+    const bc = $('#btnCheck'); if (bc) bc.hidden = true;
+    const bn = $('#btnNext'); if (bn) bn.hidden = false;
+    const br = $('#btnRestartQ'); if (br) br.hidden = true;
+  }
+  updateChrome();
+  updateCheckState();
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = '';
+}
+
+function updateChrome() {
+  const bank = BANK[APP.chapter];
+  const q = APP.deck[APP.idx];
+  $('#qChapName').textContent = bank.title;
+  $('#qCounter').textContent = `Question ${APP.idx + 1} of ${APP.deck.length}`;
+  $('#qScore').textContent = APP.score;
+  const pct = ((APP.idx + (APP.s && APP.s.checked ? 1 : 0)) / APP.deck.length) * 100;
+  $('#qProgress').style.width = pct + '%';
+  $('#progressBar').setAttribute('aria-valuenow', String(APP.idx));
+  $('#screenQuiz').dataset.chapter = APP.chapter;
+}
+
+function isComplete() {
+  const q = APP.deck[APP.idx];
+  const s = APP.s;
+  if (q.type === 'mcq' || q.type === 'tf' || q.type === 'identify') return s.sel !== null;
+  if (q.type === 'label') return q.zones.every((z) => s.map[z.id]);
+  if (q.type === 'sort') return q.items.every((i) => s.map[i.id]);
+  if (q.type === 'order') return true;
+  if (q.type === 'match') return q.left.every((l) => s.map[l.id]);
+  return true;
+}
+
+function updateCheckState() {
+  const btn = $('#btnCheck');
+  if (!btn || APP.s.checked) return;
+  const ok = isComplete();
+  btn.disabled = !ok;
+  btn.title = ok ? '' : 'Fill in every part first';
+}
+
+/* ---------- MCQ ---------- */
+function renderMCQ(q, s) {
+  const art = q.art ? `<div class="stage-wrap"><div class="stage ${q.artTall ? '' : ''}" style="aspect-ratio:${ART_RATIO[q.art]};max-width:${q.art === 'plantDark' ? 440 : 520}px">${ART[q.art]()}</div></div>` : '';
+  const opts = q.options.map((o, i) => {
+    let cls = 'opt';
+    if (s.checked) {
+      if (o.id === q.answer) cls += ' ok';
+      else if (o.id === s.sel) cls += ' bad';
+      else cls += ' dim';
+    } else if (o.id === s.sel) cls += ' sel';
+    return `<button type="button" class="${cls}" data-drag="opt:${o.id}" ${s.checked ? 'disabled' : ''}
+      aria-pressed="${o.id === s.sel}">
+      <span class="key">${String.fromCharCode(65 + i)}</span>
+      <span>${o.label}</span>
+    </button>`;
+  }).join('');
+  return `${art}<div class="options two" role="group" aria-label="Answer choices">${opts}</div>`;
+}
+
+/* ---------- True / False ---------- */
+function renderTF(q, s) {
+  const mk = (val, icon, label) => {
+    let cls = 'tf';
+    if (s.checked) {
+      if (val === q.answer) cls += ' ok';
+      else if (val === s.sel) cls += ' bad';
+    } else if (val === s.sel) cls += ' sel';
+    return `<button type="button" class="${cls}" data-drag="tf:${val}" ${s.checked ? 'disabled' : ''} aria-pressed="${val === s.sel}">
+      <span aria-hidden="true">${icon}</span>${label}</button>`;
+  };
+  return `<div class="tf-grid" role="group" aria-label="Choose true or false">
+    ${mk(true, '👍', 'True')}${mk(false, '👎', 'False')}
+  </div>`;
+}
+
+/* ---------- label the diagram ---------- */
+function renderLabel(q, s) {
+  const zones = q.zones.map((z) => {
+    const chipId = s.map[z.id];
+    const chip = chipId ? q.chips.find((c) => c.id === chipId) : null;
+    let cls = 'zone';
+    if (chip) cls += ' filled';
+    if (s.checked) cls += s.res[z.id] ? ' ok' : ' bad';
+    if (s.selChip) cls += ' hot';
+    const content = chip
+      ? `<span class="chip">${chip.label}</span>`
+      : `<span class="zn" aria-hidden="true">${z.n}</span><span class="sr-only">empty box</span>`;
+    return `<div class="${cls}" style="left:${z.x}%;top:${z.y}%" role="button" tabindex="0"
+      data-drag="zone:${z.id}" data-drop="zone:${z.id}"
+      aria-label="Box ${z.n}${chip ? ', filled with ' + chip.label : ', empty'}">${content}</div>`;
+  }).join('');
+
+  const pool = s.pool.map((id) => {
+    const c = q.chips.find((x) => x.id === id);
+    const cls = 'chip' + (s.selChip === id ? ' sel' : '');
+    return `<button type="button" class="${cls}" data-drag="chip:${id}" aria-pressed="${s.selChip === id}">${c.label}</button>`;
+  }).join('');
+
+  return `
+  <div class="stage-wrap">
+    <div class="stage" style="aspect-ratio:${ART_RATIO.plantDiagram};max-width:540px">
+      ${ART[q.art]()}
+      ${zones}
+    </div>
+  </div>
+  <div class="pool ${s.pool.length ? '' : 'empty'}" data-drop="none" aria-label="Labels to place">
+    <span class="pool-label">${s.pool.length ? 'Drag or tap a label' : 'All labels placed ✓'}</span>
+    ${pool}
+  </div>`;
+}
+
+/* ---------- sort into bins ---------- */
+function renderSort(q, s) {
+  const pool = s.pool.map((id) => {
+    const it = q.items.find((x) => x.id === id);
+    const cls = 'chip' + (s.selChip === id ? ' sel' : '');
+    return `<button type="button" class="${cls}" data-drag="chip:${id}" aria-pressed="${s.selChip === id}">
+      <span aria-hidden="true" style="width:22px;height:22px;display:inline-block">${ART[it.icon]()}</span>${it.label}</button>`;
+  }).join('');
+
+  const bins = q.bins.map((b) => {
+    const inside = q.items.filter((it) => s.map[it.id] === b.id);
+    let cls = 'bin ' + (b.cls === 'purple' ? 'purple' : '');
+    if (s.selChip) cls += ' hot';
+    if (s.checked) {
+      const allRight = inside.every((it) => it.bin === b.id) &&
+        q.items.filter((it) => it.bin === b.id).length === inside.length;
+      cls += allRight ? ' ok' : ' bad';
+    }
+    const chips = inside.map((it) => {
+      let c = 'chip placed';
+      if (s.checked) c += it.bin === b.id ? ' ok' : ' bad';
+      return `<span class="${c}" data-drag="chip:${it.id}" role="button" tabindex="0"
+        aria-label="${it.label}, in ${b.title}">${it.label}</span>`;
+    }).join('');
+    return `<div class="${cls}" data-drag="bin:${b.id}" data-drop="bin:${b.id}" role="button" tabindex="0"
+      aria-label="${b.title} box, hold a card then tap here">
+      <div class="bin-title"><span class="dot"></span>${b.title}</div>
+      <div class="bin-chips">${chips || '<span style="font-size:.8rem;color:#9db4c2;font-weight:800">Drop cards here</span>'}</div>
+    </div>`;
+  }).join('');
+
+  return `<div class="pool ${s.pool.length ? '' : 'empty'}">
+      <span class="pool-label">${s.pool.length ? 'Drag or tap a card' : 'All cards sorted ✓'}</span>${pool}
+    </div>
+    <div class="bins two">${bins}</div>`;
+}
+
+/* ---------- order the stages ---------- */
+function renderOrder(q, s) {
+  const cards = s.order.map((id, i) => {
+    const it = q.items.find((x) => x.id === id);
+    let cls = 'ocard';
+    if (s.selOrd === id) cls += ' sel';
+    if (s.checked) cls += s.res[id] ? ' ok' : ' bad';
+    const icon = it.icon === 'hoppers3' ? ART.hoppers(3) : ART[it.icon]();
+    return `<div class="${cls}" data-drag="ord:${id}" data-drop="ord:${id}" role="button" tabindex="0"
+      aria-label="Position ${i + 1}: ${it.label}">
+      <span class="ord">${i + 1}</span>
+      <div aria-hidden="true">${icon}</div>
+      <b>${it.label}</b>
+      <div class="ord-ctrl">
+        <button type="button" data-move="${id}:-1" aria-label="Move ${it.label} earlier" ${i === 0 ? 'disabled' : ''}>◀</button>
+        <button type="button" data-move="${id}:1" aria-label="Move ${it.label} later" ${i === s.order.length - 1 ? 'disabled' : ''}>▶</button>
+      </div>
+    </div>`;
+  }).join('');
+  const cls = q.items.length === 3 ? 'order-row three' : 'order-row';
+  return `<div class="${cls}" id="orderRow">${cards}</div>`;
+}
+
+/* ---------- match ---------- */
+function renderMatch(q, s) {
+  const left = q.left.map((l) => {
+    const linked = s.map[l.id];
+    let cls = 'mitem';
+    if (s.selL === l.id) cls += ' sel';
+    else if (linked) cls += ' linked';
+    if (s.checked) cls += s.res[l.id] ? ' ok' : ' bad';
+    const tag = linked ? String.fromCharCode(65 + q.right.findIndex((r) => r.id === linked)) : '?';
+    return `<button type="button" class="${cls}" data-drag="L:${l.id}" aria-pressed="${s.selL === l.id}">
+      <span class="tag">${tag}</span>
+      <span class="mitem-ic" aria-hidden="true">${ART[l.icon]()}</span>
+      <span>${l.label}</span>
+    </button>`;
+  }).join('');
+
+  const right = q.right.map((r, i) => {
+    const owner = Object.keys(s.map).find((k) => s.map[k] === r.id);
+    let cls = 'mitem';
+    if (owner) cls += ' linked';
+    if (s.checked && owner) cls += s.res[owner] ? ' ok' : ' bad';
+    return `<button type="button" class="${cls}" data-drag="R:${r.id}" data-drop="R:${r.id}">
+      <span class="tag">${String.fromCharCode(65 + i)}</span>
+      <span>${r.label}</span>
+    </button>`;
+  }).join('');
+
+  return `<div class="match-grid">
+    <div class="match-col"><h4>Part</h4>${left}</div>
+    <div class="match-col"><h4>Its job</h4>${right}</div>
+  </div>`;
+}
+
+/* ---------- identify part ---------- */
+function renderIdentify(q, s) {
+  const spots = q.spots.map((sp) => {
+    let cls = 'hotspot';
+    if (s.sel === sp.id) cls += ' sel';
+    if (s.checked) {
+      if (sp.id === q.answer) cls += ' ok';
+      else if (sp.id === s.sel) cls += ' bad';
+    }
+    const n = q.spots.indexOf(sp) + 1;
+    return `<button type="button" class="${cls}" style="left:${sp.x}%;top:${sp.y}%"
+      data-drag="spot:${sp.id}" aria-pressed="${s.sel === sp.id}" aria-label="${sp.label}">${n}</button>`;
+  }).join('');
+  return `<div class="stage-wrap">
+    <div class="stage" style="aspect-ratio:${ART_RATIO[q.art]};max-width:${q.wide ? 560 : 520}px">
+      ${ART[q.art]()}${spots}
+    </div>
+  </div>`;
+}
+
+/* ---------- rerender body only (keeps card + listeners) ---------- */
+function refreshDynamic() {
+  const q = APP.deck[APP.idx];
+  const s = APP.s;
+  const body = $('#qBody');
+  if (!body || s.checked) return;
+  if (q.type === 'label') body.innerHTML = renderLabel(q, s);
+  else if (q.type === 'sort') body.innerHTML = renderSort(q, s);
+  else if (q.type === 'order') body.innerHTML = renderOrder(q, s);
+  else if (q.type === 'match') body.innerHTML = renderMatch(q, s);
+  else if (q.type === 'mcq') body.innerHTML = renderMCQ(q, s);
+  else if (q.type === 'tf') body.innerHTML = renderTF(q, s);
+  else if (q.type === 'identify') body.innerHTML = renderIdentify(q, s);
+  updateCheckState();
+}
+
+document.addEventListener('pointerdown', onPointerDown);
+
+/* tap routing — works for mouse, touch, keyboard Enter/Space and AT */
+document.addEventListener('click', (e) => {
+  const mv = e.target.closest('[data-move]');
+  if (mv && APP.s && !APP.s.checked) {
+    const [id, dir] = mv.dataset.move.split(':');
+    const i = APP.s.order.indexOf(id);
+    const j = i + Number(dir);
+    if (j >= 0 && j < APP.s.order.length) {
+      const arr = APP.s.order.slice();
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+      APP.s.order = arr;
+      APP.s.selOrd = null;
+      refreshDynamic();
+    }
+    mv.blur();
+    return;
+  }
+  // the click that ends a drag must not re-trigger selection — but normal
+  // buttons (Check answer / Next) pressed right after a drag must still work
+  if (Date.now() - SUPPRESS_CLICK < 450 && e.target.closest('[data-drag]')) return;
+  const el = e.target.closest('[data-drag]');
+  if (!el) return;
+  handleTap(el);
+});
+/* ============================================================
+   ENGINE part B — grading, feedback, results, chapter flow
+   ============================================================ */
+
+function gradeLabel(q, s) {
+  let all = true;
+  q.zones.forEach((z) => {
+    const ok = s.map[z.id] === q.answer[z.id];
+    s.res[z.id] = ok;
+    if (!ok) all = false;
+  });
+  return all;
+}
+function gradeSort(q, s) {
+  let all = true;
+  q.items.forEach((it) => {
+    const ok = s.map[it.id] === it.bin;
+    s.res[it.id] = ok;
+    if (!ok) all = false;
+  });
+  return all;
+}
+function gradeOrder(q, s) {
+  let all = true;
+  q.items.forEach((it) => {
+    const ok = s.order.indexOf(it.id) === q.answer.indexOf(it.id);
+    s.res[it.id] = ok;
+    if (!ok) all = false;
+  });
+  return all;
+}
+function gradeMatch(q, s) {
+  let all = true;
+  q.left.forEach((l) => {
+    const ok = s.map[l.id] === q.answer[l.id];
+    s.res[l.id] = ok;
+    if (!ok) all = false;
+  });
+  return all;
+}
+
+function checkAnswer() {
+  const q = APP.deck[APP.idx];
+  const s = APP.s;
+  if (!s || s.checked) return;
+  if (!isComplete()) { flashHint('Fill in every part first!'); return; }
+
+  let ok = false;
+  if (q.type === 'mcq' || q.type === 'identify') ok = s.sel === q.answer;
+  else if (q.type === 'tf') ok = s.sel === q.answer;
+  else if (q.type === 'label') ok = gradeLabel(q, s);
+  else if (q.type === 'sort') ok = gradeSort(q, s);
+  else if (q.type === 'order') ok = gradeOrder(q, s);
+  else if (q.type === 'match') ok = gradeMatch(q, s);
+
+  s.checked = true;
+  s.correct = ok;
+  if (ok) APP.score++;
+  APP.log.push({ q, correct: ok, your: yourAnswerText(q, s) });
+
+  renderQuestion();          // paints ok/bad states + feedback
+  const card = $('#qCard');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function feedbackHTML(q, s) {
+  if (s.correct) {
+    return `<div class="feedback good">
+      <span class="fi" aria-hidden="true">🎉</span>
+      <div>
+        <h5 class="praise">${pick(PRAISE)} +1 point</h5>
+        <p>${q.why}</p>
+      </div>
+    </div>`;
+  }
+  const missed = s.correct ? '' : '';
+  return `<div class="feedback bad">
+    <span class="fi" aria-hidden="true">💡</span>
+    <div>
+      <h5>${pick(PRAISE_TRY)}</h5>
+      <p><b>Correct answer:</b> ${q.right}</p>
+      <p>${q.why}</p>
+      ${missed}
+    </div>
+  </div>`;
+}
+
+function yourAnswerText(q, s) {
+  const none = 'No answer';
+  if (q.type === 'mcq') {
+    const o = q.options.find((x) => x.id === s.sel);
+    return o ? o.label : none;
+  }
+  if (q.type === 'tf') return s.sel === true ? 'True' : s.sel === false ? 'False' : none;
+  if (q.type === 'identify') {
+    const sp = q.spots.find((x) => x.id === s.sel);
+    return sp ? sp.label : none;
+  }
+  if (q.type === 'label') {
+    return q.zones.slice().sort((a, b) => a.n - b.n).map((z) => {
+      const c = q.chips.find((x) => x.id === s.map[z.id]);
+      return `${z.n}) ${c ? c.label : '—'}`;
+    }).join('  ');
+  }
+  if (q.type === 'sort') {
+    return q.items.map((it) => {
+      const b = q.bins.find((x) => x.id === s.map[it.id]);
+      return `${it.label} → ${b ? b.title : '—'}`;
+    }).join('  ·  ');
+  }
+  if (q.type === 'order') {
+    return s.order.map((id) => {
+      const it = q.items.find((x) => x.id === id);
+      return it ? it.label : id;
+    }).join(' → ');
+  }
+  if (q.type === 'match') {
+    return q.left.map((l) => {
+      const r = q.right.find((x) => x.id === s.map[l.id]);
+      return `${l.label} → ${r ? r.label : '—'}`;
+    }).join('  ·  ');
+  }
+  return none;
+}
+
+function nextQuestion() {
+  if (APP.idx < APP.deck.length - 1) {
+    APP.idx++;
+    APP.s = initState(APP.deck[APP.idx]);
+    renderQuestion();
+  } else {
+    finishChapter();
+  }
+}
+
+/* ============================================================
+   START / RESTART
+   ============================================================ */
+function startChapter(key) {
+  const bank = BANK[key];
+  APP.chapter = key;
+  APP.deck = shuffle(bank.questions).map(prepare);
+  APP.idx = 0;
+  APP.score = 0;
+  APP.log = [];
+  APP.s = initState(APP.deck[0]);
+  showScreen('Quiz');
+  renderQuestion();
+}
+
+/* ============================================================
+   FINISH + RESULTS
+   ============================================================ */
+function starsFor(score, total) {
+  const p = score / total;
+  if (p >= 0.9) return 3;
+  if (p >= 0.7) return 2;
+  if (p >= 0.5) return 1;
+  return 0;
+}
+
+function finishChapter() {
+  const total = APP.deck.length;
+  const score = APP.score;
+  const pct = Math.round((score / total) * 100);
+  APP.done[APP.chapter] = { score, total, pct, stars: starsFor(score, total) };
+  saveStore();
+  renderResults();
+  showScreen('Results');
+  if (score >= 8) confetti(score === total ? 90 : 55);
+}
+
+function feedbackLine(pct) {
+  if (pct === 100) return 'Perfect score! You are a real science star. 🌟';
+  if (pct >= 90) return 'Outstanding work! You know this chapter very well.';
+  if (pct >= 70) return 'Great job! You understood most of it — check the review below.';
+  if (pct >= 50) return 'Good try! Look at the review, then play again to beat your score.';
+  if (pct > 0) return 'Keep going! Read the explanations below and try the chapter again.';
+  return 'Every scientist starts somewhere. Read the review and give it another try!';
+}
+
+function badgeList(done) {
+  const out = [];
+  const pl = done.plants, ins = done.insects;
+  if (pl && pl.score === pl.total) out.push({ t: '🌱 Plant Master', c: 'b1' });
+  if (ins && ins.score === ins.total) out.push({ t: '🦋 Insect Expert', c: 'b2' });
+  if (pl && pl.score >= 8 && pl.score < pl.total) out.push({ t: '🌿 Green Thumb', c: 'b1' });
+  if (ins && ins.score >= 8 && ins.score < ins.total) out.push({ t: '🔍 Bug Detective', c: 'b2' });
+  if (pl && ins) out.push({ t: '🏅 Two Chapters Done', c: '' });
+  const total = (pl ? pl.score : 0) + (ins ? ins.score : 0);
+  if (pl && ins && total === 20) out.push({ t: '🏆 Perfect 20 / 20', c: '' });
+  if (pl && ins && total >= 16 && total < 20) out.push({ t: '⭐ Science Whiz', c: '' });
+  if (pl && pl.stars === 3) out.push({ t: '⭐ 3 Stars in Plants', c: 'b1' });
+  if (ins && ins.stars === 3) out.push({ t: '⭐ 3 Stars in Insects', c: 'b2' });
+  return out;
+}
+
+function renderResults() {
+  const key = APP.chapter;
+  const bank = BANK[key];
+  const total = APP.deck.length;
+  const score = APP.score;
+  const pct = Math.round((score / total) * 100);
+  const wrong = total - score;
+  const stars = starsFor(score, total);
+  const otherKey = key === 'plants' ? 'insects' : 'plants';
+  const otherName = otherKey === 'plants' ? 'How Do Plants Grow?' : 'How Do Insects Grow?';
+  const pl = APP.done.plants, ins = APP.done.insects;
+  const combined = (pl ? pl.score : 0) + (ins ? ins.score : 0);
+  const bothDone = !!(pl && ins);
+
+  const starRow = [0, 1, 2].map((i) =>
+    `<span class="star" style="opacity:${i < stars ? 1 : .22};filter:${i < stars ? 'none' : 'grayscale(1)'}">⭐</span>`
+  ).join('');
+
+  const badges = badgeList(APP.done).map((b, i) =>
+    `<span class="badge ${b.c}" style="animation-delay:${.35 + i * .09}s">${b.t}</span>`).join('');
+
+  const wrongLog = APP.log.filter((e) => !e.correct);
+  const reviewHTML = wrongLog.length ? wrongLog.map((e, i) => `
+    <div class="review-item">
+      <span class="rn" aria-hidden="true">${i + 1}</span>
+      <div>
+        <h4>${e.q.prompt}</h4>
+        <p class="yours"><b>Your answer:</b> ${e.your}</p>
+        <p class="right"><b>Correct answer:</b> ${e.q.right}</p>
+        <p class="why">💡 ${e.q.why}</p>
+      </div>
+    </div>`).join('')
+    : `<div class="feedback good"><span class="fi" aria-hidden="true">🌟</span><div>
+        <h5>No mistakes — amazing!</h5><p>You answered every question correctly. Try the other chapter to collect all 20 points.</p>
+       </div></div>`;
+
+  const chapterRow = (k, label, emoji) => {
+    const d = APP.done[k];
+    const isNow = k === key;
+    return `<div style="display:flex;align-items:center;gap:.6rem;padding:.55rem .2rem;border-bottom:2px dashed #e8f2f7;font-weight:800;font-size:.92rem">
+      <span aria-hidden="true">${emoji}</span>
+      <span style="flex:1">${label}${isNow ? ' <span style="color:#7b96a8;font-size:.78rem">(just now)</span>' : ''}</span>
+      <span style="font-weight:900">${d ? d.score + ' / ' + d.total : 'not played'}</span>
+    </div>`;
+  };
+
+  const card = $('#rCard');
+  card.innerHTML = `
+    <div class="result-hero">
+      <div class="big-stars stars-3" aria-label="${stars} out of 3 stars">${starRow}</div>
+      <h2>${score >= 8 ? 'Brilliant, scientist!' : score >= 5 ? 'Well done!' : 'Good try!'}</h2>
+      <p>You finished <b>${bank.title}</b>.</p>
+      <div class="score-ring" style="--p:${pct};margin-top:1rem">
+        <div class="in"><b>${score}<span style="font-size:1.1rem;color:#7b96a8">/${total}</span></b><span>${pct}%</span></div>
+      </div>
+      <p style="margin-top:.9rem">${feedbackLine(pct)}</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat"><b>${score}</b><span>Points</span></div>
+      <div class="stat good"><b>${score}</b><span>Correct</span></div>
+      <div class="stat bad"><b>${wrong}</b><span>Incorrect</span></div>
+    </div>
+
+    ${badges ? `<div class="badges">${badges}</div>` : ''}
+
+    <div style="background:#f7fcff;border:3px solid #e6f4fb;border-radius:20px;padding:.9rem 1rem;margin:.4rem 0 1.2rem">
+      <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.2rem">
+        <span aria-hidden="true">🎯</span>
+        <b style="font-size:1rem">Your final score</b>
+      </div>
+      <div style="font-size:clamp(1.5rem,5vw,2rem);font-weight:900;color:${bothDone ? '#1c7a48' : '#17394f'};line-height:1.1">
+        ${combined} <span style="font-size:1rem;color:#7b96a8;font-weight:900">/ 20 points</span>
+      </div>
+      <div style="color:#4a6b80;font-size:.86rem;font-weight:700;margin:.2rem 0 .5rem">
+        ${bothDone ? 'Both chapters finished — that is the whole adventure!' : 'Play the other chapter to reach 20 points.'}
+      </div>
+      ${chapterRow('plants', 'How Do Plants Grow?', '🌱')}
+      ${chapterRow('insects', 'How Do Insects Grow?', '🦋')}
+    </div>
+
+    <div class="review">
+      <h3><span aria-hidden="true">🔎</span> Review ${wrongLog.length ? '(' + wrongLog.length + ' to look at)' : ''}</h3>
+      ${reviewHTML}
+    </div>
+
+    <div class="q-actions" style="justify-content:center;margin-top:1.4rem">
+      <button class="btn ${key === 'insects' ? 'purple' : ''}" id="rRetry" type="button">↺ Play this chapter again</button>
+      <button class="btn blue" id="rOther" type="button">${otherName} →</button>
+      <button class="btn ghost" id="rHome" type="button">🏠 Chapters</button>
+    </div>
+  `;
+
+  $('#rRetry').addEventListener('click', () => startChapter(key));
+  $('#rOther').addEventListener('click', () => startChapter(otherKey));
+  $('#rHome').addEventListener('click', goHome);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- confetti ---------- */
+function confetti(n) {
+  const host = $('#confetti');
+  if (!host) return;
+  const colors = ['#3fb96b', '#ffc93c', '#ff7ab6', '#35a7ef', '#8b6cf0', '#ff9052'];
+  host.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const el = document.createElement('i');
+    el.style.left = Math.random() * 100 + '%';
+    el.style.background = colors[i % colors.length];
+    el.style.animationDuration = (2 + Math.random() * 1.8) + 's';
+    el.style.animationDelay = (Math.random() * 0.7) + 's';
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+    el.style.width = (7 + Math.random() * 7) + 'px';
+    el.style.height = (10 + Math.random() * 10) + 'px';
+    host.appendChild(el);
+  }
+  setTimeout(() => { host.innerHTML = ''; }, 4600);
+}
+
+/* ============================================================
+   HOME + INIT
+   ============================================================ */
+function goHome() {
+  APP.chapter = null;
+  APP.s = null;
+  renderBest();
+  showScreen('Home');
+}
+
+function renderBest() {
+  const bp = $('#bestPlants'), bi = $('#bestInsects');
+  const fmt = (d) => {
+    if (!d) return '<span class="stars-mini" style="opacity:.3">☆☆☆</span> Not played yet';
+    const st = [0, 1, 2].map((i) => i < d.stars ? '★' : '☆').join('');
+    return `<span class="stars-mini">${st}</span> Best: ${d.score}/${d.total}`;
+  };
+  if (bp) bp.innerHTML = fmt(APP.done.plants);
+  if (bi) bi.innerHTML = fmt(APP.done.insects);
+}
+
+function initHome() {
+  if ($('#artPlant')) $('#artPlant').innerHTML = ART.coverPlants();
+  if ($('#artInsect')) $('#artInsect').innerHTML = ART.coverInsects();
+  if ($('#mascotPlant')) $('#mascotPlant').innerHTML = ART.mascotPlant();
+  if ($('#mascotBug')) $('#mascotBug').innerHTML = ART.mascotBug();
+  if ($('#mascotFlower')) $('#mascotFlower').innerHTML = ART.mascotPlant();
+  const decoArt = ['mascotBug', 'leafIcon', 'butterfly', 'sprout', 'sun'];
+  ['deco1', 'deco2', 'deco3', 'deco4', 'deco5'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = ART[decoArt[i]]();
+  });
+  $$('[data-start]').forEach((b) => b.addEventListener('click', () => startChapter(b.dataset.start)));
+  $('#btnQuit').addEventListener('click', () => {
+    if (APP.log.length || APP.score) {
+      const leave = window.confirm('Leave this chapter? Your points for this chapter will not be saved.');
+      if (!leave) return;
+    }
+    goHome();
+  });
+}
+
+/* keyboard access for custom interactive elements */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const el = document.activeElement;
+  if (!el || !el.dataset || !el.dataset.drag) return;
+  if (el.tagName === 'BUTTON') return; // native buttons already fire click
+  e.preventDefault();
+  handleTap(el);
+});
+
+/* boot */
+loadStore();
+initHome();
+renderBest();
+showScreen('Home');
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
